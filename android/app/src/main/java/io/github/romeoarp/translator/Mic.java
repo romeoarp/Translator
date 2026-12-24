@@ -14,6 +14,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
+import android.system.Os;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -23,6 +24,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 /**
  * Mikrofon untuk kuliah: terus mendengarkan sampai dihentikan.
@@ -32,6 +34,7 @@ import java.util.ArrayList;
  *    Suara selama pergantian sesi tersimpan di antrean, jadi tidak ada yang hilang. Sesi diganti
  *    tiap belasan detik di sela ucapan, karena pengenal sering macet pada ucapan yang sangat panjang.
  *  - "plain": pengenal memakai mikrofon langsung dan segera dinyalakan ulang. Ada celah sangat singkat.
+ * Bila tidak ada teks baru padahal orang masih bicara, bagian audio itu dikirim ulang ke sesi baru.
  * Bila pengenal di HP ini tidak mendukung "fed", aplikasi pindah ke "plain" dan mengingatnya.
  * Semua metode dipanggil dari thread UI, kecuali isi Recorder dan Feeder.
  */
@@ -48,13 +51,14 @@ class Mic {
     private final AudioManager audio;
 
     private int id;                       // 0 = mati
-    private String lang, partial = "";
+    private String lang, partial = "", tail; // tail: teks sebelum audio yang dikirim ulang
     private boolean fed, stopping, muted, heard;
     private volatile int maxGain = 12;    // batas penguatan suara, 1 = tanpa penguatan
     private long plainTrial;              // saat pindah ke "plain" karena "fed" tidak memberi hasil
     private int failures, networkFailures;
     private SpeechRecognizer recognizer;
     private Session session;
+    private String lastText = "";
     private Recorder recorder;
 
     Mic(MainActivity app) {
@@ -70,6 +74,7 @@ class Mic {
         id = newId;
         lang = newLang;
         partial = "";
+        tail = null;
         stopping = heard = false;
         plainTrial = 0;
         failures = networkFailures = 0;
@@ -140,7 +145,9 @@ class Mic {
             try {
                 ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createPipe();
                 s.read = pipe[0];
-                s.feeder = new Feeder(recorder, pipe[1], () -> ui.post(() -> { s.cutAt = s.lastEvent = SystemClock.elapsedRealtime(); drained(s); }));
+                // Pipa kecil, supaya audio yang belum dibaca pengenal tidak dianggap sudah diproses.
+                try { Os.fcntlInt(pipe[1].getFileDescriptor(), 1031, 8192); } catch (Exception ignored) { }
+                s.feeder = new Feeder(recorder, pipe[1], () -> ui.post(() -> { s.cutAt = s.lastEvent = SystemClock.elapsedRealtime(); }));
                 i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe[0])
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
@@ -161,18 +168,41 @@ class Mic {
             fatal("service-not-allowed");
             return;
         }
-        if (s.feeder != null) s.feeder.start();
+        s.lastEvent = SystemClock.elapsedRealtime();
+        if (s.feeder != null) { s.feeder.start(); ui.postDelayed(() -> watch(s), 500); }
     }
 
-    /** Setelah pipa ditutup, pengenal menyelesaikan sisa suara. Ditutup paksa hanya bila ia benar-benar diam. */
-    private void drained(Session s) {
-        if (session != s || id == 0) return;
-        long now = SystemClock.elapsedRealtime();
-        if (now - s.lastEvent > 6000 || now - s.cutAt > 20000) {
-            Log.w(TAG, "session did not end");
-            commit(partial);
-            again(0);
-        } else ui.postDelayed(() -> drained(s), 500);
+    /** Mengakhiri sesi yang macet: ada suara orang tetapi tidak ada teks baru, atau tidak mau selesai. */
+    private void watch(Session s) {
+        if (session != s || id == 0 || stopping) return;
+        long now = SystemClock.elapsedRealtime(), silent = now - s.lastEvent;
+        boolean stuck = s.cutAt != 0 ? silent > 4000 || now - s.cutAt > 20000
+            : silent > (s.spoke ? 4000 : 8000) && s.feeder.voiced() >= 40;
+        if (!stuck) { ui.postDelayed(() -> watch(s), 500); return; }
+        Log.w(TAG, "stuck, cut=" + (s.cutAt != 0) + " voiced=" + s.feeder.voiced());
+        commit(partial);
+        next(0);
+    }
+
+    /** Sesi berikutnya, dengan mengirim ulang suara yang belum menjadi teks. */
+    private void next(long delay) {
+        Feeder f = session == null ? null : session.feeder;
+        if (!stopping && f != null && f.voiced() >= 20 && f.salvage()) tail = lastText;
+        again(delay);
+    }
+
+    /** Membuang kata di awal yang mengulang akhir teks sebelumnya, akibat audio yang dikirim ulang. */
+    private String clean(String t) {
+        if (tail == null) return t;
+        boolean zh = lang.startsWith("zh");
+        String split = zh ? "(?<=.)" : "\\s+";
+        String[] a = tail.trim().split(split), b = t.trim().split(split);
+        for (int k = Math.min(8, Math.min(a.length, b.length)); k >= (zh ? 2 : 1); k--) {
+            boolean same = true;
+            for (int i = 0; i < k && same; i++) same = a[a.length - k + i].equalsIgnoreCase(b[i]);
+            if (same) return String.join(zh ? "" : " ", Arrays.copyOfRange(b, k, b.length));
+        }
+        return t;
     }
 
     private void closeSession() {
@@ -206,7 +236,11 @@ class Mic {
 
     private void commit(String text) {
         partial = "";
-        if (id != 0 && text != null && !text.trim().isEmpty()) app.emit("final", id, text);
+        if (id == 0 || text == null || text.trim().isEmpty()) return;
+        String t = clean(text);
+        tail = null;
+        lastText = text;
+        if (!t.trim().isEmpty()) app.emit("final", id, t);
     }
 
     private void gotSpeech() {
@@ -232,6 +266,7 @@ class Mic {
         ParcelFileDescriptor read;
         Feeder feeder;
         long cutAt, lastEvent;
+        boolean spoke;
 
         private String first(Bundle b) {
             ArrayList<String> l = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
@@ -242,11 +277,16 @@ class Mic {
         @Override public void onPartialResults(Bundle b) {
             String t = first(b);
             if (old() || t.isEmpty()) return;
-            lastEvent = SystemClock.elapsedRealtime();
             gotSpeech();
+            if (!t.equals(partial)) {
+                lastEvent = SystemClock.elapsedRealtime();
+                spoke = true;
+                if (feeder != null) feeder.progress();
+            }
             if (feeder != null) feeder.unmark();
             partial = t;
-            app.emit("partial", id, t);
+            String shown = clean(t);
+            if (!shown.trim().isEmpty()) app.emit("partial", id, shown);
         }
         @Override public void onSegmentResults(Bundle b) {
             if (old()) return;
@@ -254,13 +294,14 @@ class Mic {
             if (BuildConfig.DEBUG) Log.i(TAG, "segment " + first(b));
             String t = first(b);
             if (feeder != null) feeder.unmark();
+            if (feeder != null && t.length() > partial.length()) feeder.progress();
             if (!t.isEmpty()) gotSpeech();
             commit(t.isEmpty() ? partial : t);
         }
         @Override public void onEndOfSegmentedSession() {
             if (old()) return;
             commit(partial);
-            again(0);
+            next(0);
         }
         @Override public void onResults(Bundle b) {
             if (old()) return;
@@ -281,10 +322,10 @@ class Mic {
             boolean silence = e == SpeechRecognizer.ERROR_NO_MATCH || e == SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
             boolean network = e == SpeechRecognizer.ERROR_NETWORK || e == SpeechRecognizer.ERROR_NETWORK_TIMEOUT
                 || e == SpeechRecognizer.ERROR_SERVER;
-            if (silence) { again(0); return; }
+            if (silence) { next(0); return; }
             if (network) {
                 if (++networkFailures > 20) fatal("network");
-                else again(Math.min(500L * networkFailures, 3000));
+                else next(Math.min(500L * networkFailures, 3000));
                 return;
             }
             if (e == SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS) { fatal("not-allowed"); return; }
@@ -415,6 +456,7 @@ class Mic {
     private static class Chunk {
         final byte[] pcm;
         final double loud;   // dibanding suara pembicara: 1 = sedang bicara, mendekati 0 = diam
+        boolean resent;
         Chunk(byte[] pcm, double loud) { this.pcm = pcm; this.loud = loud; }
     }
 
@@ -465,6 +507,7 @@ class Mic {
         private final ParcelFileDescriptor pipe;
         private final Runnable onCut;
         private final ArrayDeque<Chunk> after = new ArrayDeque<>(); // dikirim setelah pengenal berhenti mendengar
+        private final ArrayDeque<Chunk> pending = new ArrayDeque<>(); // terkirim, belum tampak sebagai teks
         private boolean marked;
         volatile boolean closed;
 
@@ -478,7 +521,12 @@ class Mic {
                     synchronized (after) {
                         if (marked) { if (after.size() >= REPLAY_MAX) after.poll(); after.add(b); }
                     }
+                    synchronized (pending) { if (pending.size() >= CUT_MAX) pending.poll(); pending.add(b); }
+                    long t = SystemClock.elapsedRealtime();
                     out.write(b.pcm);
+                    // Saat mengejar antrean, paling cepat dua kali kecepatan bicara.
+                    long rest = 50 - (SystemClock.elapsedRealtime() - t);
+                    if (rest > 0) Thread.sleep(rest);
                     sent++;
                     calm = b.loud < 0.35 ? calm + 1 : 0;
                     if (sent >= CUT_MIN && calm >= 3 || sent >= CUT_SOON && b.loud < 0.5 || sent >= CUT_MAX) {
@@ -495,5 +543,26 @@ class Mic {
             synchronized (after) { marked = false; from.putBack(after); }
         }
         void close() { closed = true; }
+
+        /** Teks baru datang: semua kecuali sekitar satu detik terakhir sudah diproses. */
+        void progress() { synchronized (pending) { while (pending.size() > 10) pending.poll(); } }
+        int voiced() {
+            int n = 0;
+            synchronized (pending) { for (Chunk c : pending) if (c.loud >= 0.35 && !c.resent) n++; }
+            return n;
+        }
+        /** Mengembalikan audio ke antrean, paling banyak sekali untuk setiap potongan. */
+        boolean salvage() {
+            closed = true;
+            synchronized (pending) {
+                ArrayDeque<Chunk> again = new ArrayDeque<>();
+                for (Chunk c : pending) if (!c.resent) { c.resent = true; again.add(c); }
+                pending.clear();
+                Log.w(TAG, "resend " + again.size());
+                if (again.isEmpty()) return false;
+                from.putBack(again);
+                return true;
+            }
+        }
     }
 }
