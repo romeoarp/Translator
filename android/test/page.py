@@ -27,13 +27,16 @@ for a, b, text in [('zh', 'id', '今天我們要講經濟學的基本概念。�
     time.sleep(5)
     print(js("[...document.querySelectorAll('.txt')].pop().textContent"), '|', js("[...document.querySelectorAll('.err')].pop().textContent"))
 subprocess.run('adb exec-out screencap -p > out/2-terjemah.png', shell=True)
-js("$('clear').click(); setPair('en','id'); window.S=0; const _s=NATIVE.start; $('mic').click()")
-for i in range(24):
-    time.sleep(5)
-    print((i + 1) * 5, js("[want, $('status').textContent, para && para.interim].join(' / ')"))
-    if i == 9: subprocess.run('adb exec-out screencap -p > out/2-kuliah.png', shell=True)
-js("if (want) $('mic').click()")
-time.sleep(4)
-print('mati', js("[want, !!cur, $('mic').innerText].join(' / ')"))
-for a, b in js("[...document.querySelectorAll('.para')].map(p => [p.querySelector('.src').innerText, p.querySelector('.txt').innerText])"):
-    print('SRC', a); print('OUT', b)
+for gain in (1, 12, 40):
+    js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({gain}); window.lv=[]; window._on=window._on||onNative; window.onNative=m=>{{if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
+    time.sleep(85)
+    if gain == 12: subprocess.run('adb exec-out screencap -p > out/2-kuliah.png', shell=True)
+    js("if (want) $('mic').click()")
+    time.sleep(4)
+    src = js("[...document.querySelectorAll('.src')].map(p => p.innerText).join(' ')")
+    norm = lambda t: ''.join(c if c.isalnum() else ' ' for c in t.lower()).split()
+    import difflib
+    ref = norm(open('android/test/lecture.txt').read())
+    hit = sum(m.size for m in difflib.SequenceMatcher(None, ref, norm(src), False).get_matching_blocks())
+    print('GAIN', gain, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
+    print('SRC', src)

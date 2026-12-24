@@ -47,6 +47,8 @@ class Mic {
     private int id;                       // 0 = mati
     private String lang, partial = "";
     private boolean fed, stopping, muted, heard;
+    private volatile int maxGain = 12;    // batas penguatan suara, 1 = tanpa penguatan
+    private long plainTrial;              // saat pindah ke "plain" karena "fed" tidak memberi hasil
     private int failures, networkFailures;
     private SpeechRecognizer recognizer;
     private Session session;
@@ -66,15 +68,19 @@ class Mic {
         lang = newLang;
         partial = "";
         stopping = heard = false;
+        plainTrial = 0;
         failures = networkFailures = 0;
         if (!SpeechRecognizer.isRecognitionAvailable(app)) { fatal("service-not-allowed"); return; }
-        fed = Build.VERSION.SDK_INT >= 33 && !prefs.getBoolean("plain", false);
+        fed = Build.VERSION.SDK_INT >= 33 && !prefs.getBoolean("plain3", false);
         if (fed) {
             recorder = new Recorder();
             if (!recorder.open()) { recorder = null; fed = false; }
         }
+        app.emit("mode", id, fed ? "fed" : "plain");
         open();
     }
+
+    void setGain(int max) { maxGain = Math.max(1, Math.min(max, 60)); }
 
     /** Selesaikan kalimat terakhir, lalu berhenti. */
     void stop() {
@@ -175,12 +181,13 @@ class Mic {
 
     private void usePlain(boolean remember) {
         Log.w(TAG, "fed audio unsupported, remember=" + remember);
-        if (remember) prefs.edit().putBoolean("plain", true).apply();
+        // Baru diingat bila "plain" terbukti mendengar; ruangan bising tanpa orang bicara bukan bukti.
+        plainTrial = remember ? System.currentTimeMillis() : 0;
         fed = false;
         failures = 0;
         closeSession();
         if (recorder != null) { recorder.close(); recorder = null; }
-        if (id != 0) open();
+        if (id != 0) { app.emit("mode", id, "plain"); open(); }
     }
 
     private void commit(String text) {
@@ -191,6 +198,10 @@ class Mic {
     private void gotSpeech() {
         failures = networkFailures = 0;
         heard = true;
+        if (plainTrial != 0) {
+            if (System.currentTimeMillis() - plainTrial < 10000) prefs.edit().putBoolean("plain3", true).apply();
+            plainTrial = 0;
+        }
         if (recorder != null) recorder.loud = 0;
     }
 
@@ -286,7 +297,9 @@ class Mic {
         private java.io.InputStream test; // hanya build debug: rekaman pengganti mikrofon
         private volatile boolean on = true;
         volatile int loud;
-        private double peak = LOUD;   // kerasnya suara pembicara, mengikuti ruangan
+        private double peak = 20;     // kerasnya suara pembicara, mengikuti ruangan
+        private final Gain gain = new Gain();
+        private int ticks;
         private int hush;
         private boolean quiet;
 
@@ -320,10 +333,9 @@ class Mic {
                     n += r;
                 }
                 if (n < CHUNK) break;
-                long sum = 0;
-                for (int i = 0; i < CHUNK; i += 2) sum += Math.abs((short) ((b[i] & 255) | (b[i + 1] << 8)));
-                level(sum / (CHUNK / 2));
-                if (sum / (CHUNK / 2) > LOUD && ++loud == LOUD_CHUNKS)
+                double v = gain.apply(b, maxGain);
+                level(v);
+                if (v > LOUD && ++loud == LOUD_CHUNKS)
                     ui.post(() -> { if (recorder == this && !heard && networkFailures == 0) usePlain(true); });
                 synchronized (queue) {
                     if (queue.size() >= QUEUE_MAX) queue.poll();
@@ -339,9 +351,14 @@ class Mic {
         }
 
         /** Memberi tahu halaman saat pembicara diam sekitar setengah detik, untuk memotong kalimat. */
-        private void level(long v) {
-            peak = Math.max(v, peak * 0.995);
-            hush = v < peak * 0.12 ? hush + 1 : 0;
+        private void level(double v) {
+            peak = Math.max(Math.max(v, 20), peak * 0.99);
+            // Di ruangan bising, jeda tidak pernah benar-benar sunyi: bandingkan dengan derau ruangan.
+            hush = v < Math.max(peak * 0.12, Math.min(gain.noise * 1.6, peak * 0.4)) ? hush + 1 : 0;
+            if (++ticks % 2 == 0) {
+                String out = String.valueOf(Math.round(v * gain.now));
+                ui.post(() -> { if (recorder == this && id != 0) app.emit("level", id, out); });
+            }
             boolean now = hush >= 5;
             if (now == quiet) return;
             quiet = now;
@@ -367,6 +384,46 @@ class Mic {
             synchronized (queue) { while (!chunks.isEmpty()) queue.addFirst(chunks.pollLast()); }
         }
         void close() { on = false; }
+    }
+
+    /**
+     * Penguat otomatis. Sumber VOICE_RECOGNITION tidak memperkuat suara sama sekali, jadi pembicara
+     * yang jauh terlalu pelan untuk dikenali. Penguatan mengikuti suara orang, bukan derau ruangan.
+     */
+    private static class Gain {
+        private static final double TARGET = 2500; // rata-rata amplitudo suara yang dituju
+        private double lastIn, lastOut, speech;
+        double noise = 200;
+        volatile double now = 1;
+
+        /** Memperkuat di tempat; mengembalikan kerasnya suara asli. */
+        double apply(byte[] b, int max) {
+            int n = b.length / 2;
+            double[] x = new double[n];
+            double sum = 0;
+            for (int i = 0; i < n; i++) {
+                double in = (short) ((b[2 * i] & 255) | (b[2 * i + 1] << 8));
+                lastOut = 0.96 * (lastOut + in - lastIn); // buang dengung AC dan getaran di bawah ~100 Hz
+                lastIn = in;
+                x[i] = lastOut;
+                sum += Math.abs(lastOut);
+            }
+            double v = sum / n;
+            noise = v < noise ? Math.max(1, noise * 0.7 + v * 0.3) : Math.min(noise * 1.004, 3000);
+            if (v > noise * 2) speech = v > speech ? speech * 0.5 + v * 0.5 : speech * 0.985 + v * 0.015;
+            double want = speech == 0 ? Math.min(max, 4) : Math.max(1, Math.min(max, TARGET / speech));
+            double from = now, to = want < from ? want : Math.min(want, from * 1.25);
+            for (int i = 0; i < n; i++) {
+                double y = x[i] * (from + (to - from) * Math.min(1, i / (n * 0.2)));
+                double a = Math.abs(y);
+                if (a > 24000) y = Math.signum(y) * (24000 + 8000 * Math.tanh((a - 24000) / 8000)); // tanpa pecah
+                int s = (int) y;
+                b[2 * i] = (byte) s;
+                b[2 * i + 1] = (byte) (s >> 8);
+            }
+            now = to;
+            return v;
+        }
     }
 
     /** Mengalirkan antrean ke satu sesi pengenal. */
