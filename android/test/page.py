@@ -35,10 +35,12 @@ for a, b, text in [('zh', 'id', '今天我們要講經濟學的基本概念。�
     time.sleep(5)
     print(js("[...document.querySelectorAll('.txt')].pop().textContent"), '|', js("[...document.querySelectorAll('.err')].pop().textContent"))
 subprocess.run('adb exec-out screencap -p > out/2-terjemah.png', shell=True)
-for gain in (1, 12, 40):
-    js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({gain}); window.lv=[]; window._on=window._on||onNative; window.onNative=m=>{{if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
+events = {}
+for file, gain in (('pelan', 1), ('pelan', 12), ('jauh', 1), ('jauh', 12)):
+    adb(f'shell run-as {A} cp /data/local/tmp/{file}.pcm files/test.pcm')
+    js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({gain}); window.lv=[]; window.evs=[]; window.t0=Date.now(); window._on=window._on||onNative; window.onNative=m=>{{if(['partial','final','quiet','end','error'].includes(m.type))evs.push([Date.now()-t0,m.type,m.text]);if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
     time.sleep(130)
-    if gain == 12: subprocess.run('adb exec-out screencap -p > out/2-kuliah.png', shell=True)
+    if file == 'jauh': subprocess.run('adb exec-out screencap -p > out/2-kuliah.png', shell=True)
     js("if (want) $('mic').click()")
     time.sleep(4)
     src = js("[...document.querySelectorAll('.src')].map(p => p.innerText).join(' ')")
@@ -46,5 +48,7 @@ for gain in (1, 12, 40):
     import difflib
     ref = norm(open('android/test/lecture.txt').read())
     hit = sum(m.size for m in difflib.SequenceMatcher(None, ref, norm(src), False).get_matching_blocks())
-    print('GAIN', gain, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
+    events[f'{file}-{gain}'] = js('evs')
+    json.dump(events, open('out/events.json', 'w'), ensure_ascii=False)
+    print('GAIN', file, gain, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
     print('SRC', src)
