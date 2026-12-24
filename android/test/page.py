@@ -38,9 +38,9 @@ subprocess.run('adb exec-out screencap -p > out/2-terjemah.png', shell=True)
 events = {}
 # Terjemahan dan animasi dimatikan supaya CPU emulator cukup untuk pengenal suara.
 js("refresh = p => { p.said.textContent = joinSegs(p); p.soon.textContent = ' ' + p.interim; }; document.head.append(Object.assign(document.createElement('style'), {textContent: '*{animation:none!important;transition:none!important}'}))")
-for file, gain in (('jauh', 1), ('jauh', 12), ('pelan', 12), ('jauh', 1), ('jauh', 12)):
+for file, gain, mode in [('jauh', 12, m) for m in (0, 1, 7, 2, 3) * 2]:
     adb(f'shell run-as {A} cp /data/local/tmp/{file}.pcm files/test.pcm')
-    js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({gain}); window.lv=[]; window.evs=[]; window.t0=Date.now(); window._on=window._on||onNative; window.onNative=m=>{{if(['partial','final','quiet','end','error'].includes(m.type))evs.push([Date.now()-t0,m.type,m.text]);if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
+    js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({100 + mode}); NATIVE.setGain({gain}); window.lv=[]; window.evs=[]; window.t0=Date.now(); window._on=window._on||onNative; window.onNative=m=>{{if(['partial','final','quiet','end','error'].includes(m.type))evs.push([Date.now()-t0,m.type,m.text]);if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
     start = time.time()
     while time.time() - start < 230:
         time.sleep(3)
@@ -54,7 +54,7 @@ for file, gain in (('jauh', 1), ('jauh', 12), ('pelan', 12), ('jauh', 1), ('jauh
     import difflib
     ref = norm(open('android/test/lecture.txt').read())
     hit = sum(m.size for m in difflib.SequenceMatcher(None, ref, norm(src), False).get_matching_blocks())
-    events[f'{file}-{gain}'] = js('evs')
+    events[f'{file}-{gain}-{mode}-{len(events)}'] = js('evs')
     json.dump(events, open('out/events.json', 'w'), ensure_ascii=False)
-    print('GAIN', round(time.time() - start), 'detik', file, gain, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
+    print('GAIN', round(time.time() - start), 'detik', file, gain, 'MODE', mode, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
     print('SRC', src)

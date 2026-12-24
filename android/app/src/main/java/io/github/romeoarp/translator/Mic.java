@@ -88,7 +88,9 @@ class Mic {
         open();
     }
 
-    void setGain(int max) { maxGain = Math.max(1, Math.min(max, 60)); }
+    static volatile int mode = 7; // uji: 1 ganti sesi, 2 kirim ulang, 4 pipa kecil
+
+    void setGain(int max) { if (BuildConfig.DEBUG && max >= 100) { mode = max - 100; return; } maxGain = Math.max(1, Math.min(max, 60)); }
 
     /** Selesaikan kalimat terakhir, lalu berhenti. */
     void stop() {
@@ -146,7 +148,7 @@ class Mic {
                 ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createPipe();
                 s.read = pipe[0];
                 // Pipa kecil, supaya audio yang belum dibaca pengenal tidak dianggap sudah diproses.
-                try { Os.fcntlInt(pipe[1].getFileDescriptor(), 1031, 8192); } catch (Exception ignored) { }
+                if ((mode & 4) != 0) try { Os.fcntlInt(pipe[1].getFileDescriptor(), 1031, 8192); } catch (Exception ignored) { }
                 s.feeder = new Feeder(recorder, pipe[1], () -> ui.post(() -> { s.cutAt = s.lastEvent = SystemClock.elapsedRealtime(); }));
                 i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe[0])
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
@@ -176,7 +178,7 @@ class Mic {
     private void watch(Session s) {
         if (session != s || id == 0 || stopping) return;
         long now = SystemClock.elapsedRealtime(), silent = now - s.lastEvent;
-        boolean stuck = s.cutAt != 0 ? silent > 4000 || now - s.cutAt > 20000
+        boolean stuck = (mode & 2) == 0 ? s.cutAt != 0 && now - s.cutAt > 4000 : s.cutAt != 0 ? silent > 4000 || now - s.cutAt > 20000
             : silent > (s.spoke ? 4000 : 8000) && s.feeder.voiced() >= 40;
         if (!stuck) { ui.postDelayed(() -> watch(s), 500); return; }
         Log.w(TAG, "stuck, cut=" + (s.cutAt != 0) + " voiced=" + s.feeder.voiced());
@@ -187,7 +189,7 @@ class Mic {
     /** Sesi berikutnya, dengan mengirim ulang suara yang belum menjadi teks. */
     private void next(long delay) {
         Feeder f = session == null ? null : session.feeder;
-        if (!stopping && f != null && f.voiced() >= 20 && f.salvage()) tail = lastText;
+        if ((mode & 2) != 0 && !stopping && f != null && f.voiced() >= 20 && f.salvage()) tail = lastText;
         again(delay);
     }
 
@@ -526,10 +528,10 @@ class Mic {
                     out.write(b.pcm);
                     // Saat mengejar antrean, paling cepat dua kali kecepatan bicara.
                     long rest = 50 - (SystemClock.elapsedRealtime() - t);
-                    if (rest > 0) Thread.sleep(rest);
+                    if ((mode & 4) != 0 && rest > 0) Thread.sleep(rest);
                     sent++;
                     calm = b.loud < 0.35 ? calm + 1 : 0;
-                    if (sent >= CUT_MIN && calm >= 3 || sent >= CUT_SOON && b.loud < 0.5 || sent >= CUT_MAX) {
+                    if ((mode & 1) != 0 && (sent >= CUT_MIN && calm >= 3 || sent >= CUT_SOON && b.loud < 0.5 || sent >= CUT_MAX)) {
                         onCut.run(); // pipa tertutup di bawah; sisa suara menunggu sesi berikutnya
                         break;
                     }

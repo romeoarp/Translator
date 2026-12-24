@@ -29,7 +29,7 @@ adb shell run-as $A cp /data/local/tmp/test.pcm files/test.pcm
 adb exec-out screencap -p > out/1-buka.png
 adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity; sleep 8
 pip install -q websocket-client
-timeout 1700 python3 -u android/test/page.py 2>&1 | tee out/page.log
+timeout 2400 python3 -u android/test/page.py 2>&1 | tee out/page.log
 adb exec-out screencap -p > out/3-akhir.png
 adb logcat -d > /tmp/log.txt
 grep -iE "TigaBahasa|AndroidRuntime|FATAL|Killing|Force stopping|am_kill|lowmemory|has died|mlkit|translat|DownloadManager|firebase|RecognitionService|SpeechRecog" /tmp/log.txt | cut -c1-400 | tail -600 > out/logcat.txt
