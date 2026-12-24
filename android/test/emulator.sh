@@ -32,7 +32,7 @@ pip install -q websocket-client
 timeout 1700 python3 -u android/test/page.py 2>&1 | tee out/page.log
 adb exec-out screencap -p > out/3-akhir.png
 adb logcat -d > /tmp/log.txt
-grep -iE "TigaBahasa|AndroidRuntime|FATAL|Killing|Force stopping|am_kill|lowmemory|has died|mlkit|translat|DownloadManager|firebase|RecognitionService|SpeechRecog" /tmp/log.txt | cut -c1-400 | tail -300 > out/logcat.txt
+grep -iE "TigaBahasa|AndroidRuntime|FATAL|Killing|Force stopping|am_kill|lowmemory|has died|mlkit|translat|DownloadManager|firebase|RecognitionService|SpeechRecog" /tmp/log.txt | cut -c1-400 | tail -600 > out/logcat.txt
 adb logcat -b crash -d | cut -c1-300 | tail -40 > out/crash.txt
 adb shell dumpsys package com.google.android.googlequicksearchbox | grep -m2 version >> out/logcat.txt
 exit 0

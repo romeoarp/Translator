@@ -13,6 +13,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.ParcelFileDescriptor;
+import android.os.SystemClock;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -139,10 +140,7 @@ class Mic {
             try {
                 ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createPipe();
                 s.read = pipe[0];
-                s.feeder = new Feeder(recorder, pipe[1], () -> ui.postDelayed(() -> {
-                    // Pengenal seharusnya menutup sesi sendiri setelah pipa habis.
-                    if (session == s && id != 0) { commit(partial); again(0); }
-                }, 4000));
+                s.feeder = new Feeder(recorder, pipe[1], () -> ui.post(() -> { s.cutAt = s.lastEvent = SystemClock.elapsedRealtime(); drained(s); }));
                 i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe[0])
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
@@ -164,6 +162,17 @@ class Mic {
             return;
         }
         if (s.feeder != null) s.feeder.start();
+    }
+
+    /** Setelah pipa ditutup, pengenal menyelesaikan sisa suara. Ditutup paksa hanya bila ia benar-benar diam. */
+    private void drained(Session s) {
+        if (session != s || id == 0) return;
+        long now = SystemClock.elapsedRealtime();
+        if (now - s.lastEvent > 6000 || now - s.cutAt > 20000) {
+            Log.w(TAG, "session did not end");
+            commit(partial);
+            again(0);
+        } else ui.postDelayed(() -> drained(s), 500);
     }
 
     private void closeSession() {
@@ -222,6 +231,7 @@ class Mic {
     private class Session implements RecognitionListener {
         ParcelFileDescriptor read;
         Feeder feeder;
+        long cutAt, lastEvent;
 
         private String first(Bundle b) {
             ArrayList<String> l = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
@@ -232,6 +242,7 @@ class Mic {
         @Override public void onPartialResults(Bundle b) {
             String t = first(b);
             if (old() || t.isEmpty()) return;
+            lastEvent = SystemClock.elapsedRealtime();
             gotSpeech();
             if (feeder != null) feeder.unmark();
             partial = t;
@@ -239,6 +250,7 @@ class Mic {
         }
         @Override public void onSegmentResults(Bundle b) {
             if (old()) return;
+            lastEvent = SystemClock.elapsedRealtime();
             if (BuildConfig.DEBUG) Log.i(TAG, "segment " + first(b));
             String t = first(b);
             if (feeder != null) feeder.unmark();
@@ -412,7 +424,7 @@ class Mic {
      */
     private static class Gain {
         private static final double TARGET = 2500; // rata-rata amplitudo suara yang dituju
-        private double lastIn, mid, lastOut;
+        private double lastIn, lastOut;
         double speech;
         double noise = 200;
         volatile double now = 1;
@@ -424,10 +436,7 @@ class Mic {
             double sum = 0;
             for (int i = 0; i < n; i++) {
                 double in = (short) ((b[2 * i] & 255) | (b[2 * i + 1] << 8));
-                // Buang dengung AC dan getaran di bawah ~100 Hz, dua tingkat.
-                double m = 0.96 * (mid + in - lastIn);
-                lastOut = 0.96 * (lastOut + m - mid);
-                mid = m;
+                lastOut = 0.96 * (lastOut + in - lastIn); // buang dengung AC dan getaran di bawah ~100 Hz
                 lastIn = in;
                 x[i] = lastOut;
                 sum += Math.abs(lastOut);
