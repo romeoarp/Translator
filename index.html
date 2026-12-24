@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Terjemahan suara langsung: Mandarin Taiwan, Inggris, Indonesia">
+<title>Tiga Bahasa: terjemahan suara langsung</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f3f5f4; --card: #ffffff; --ink: #17211d; --soft: #56635d; --line: #d5dcd8;
+    --id: #b3261e; --en: #1f56b5; --zh: #0b7050; --on: #ffffff;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111715; --card: #1b2320; --ink: #edf2ef; --soft: #a3b0aa; --line: #34403b;
+      --id: #ff9d94; --en: #9dc0ff; --zh: #77d6b2; --on: #111715;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  [data-l="id"] { --c: var(--id); } [data-l="en"] { --c: var(--en); } [data-l="zh"] { --c: var(--zh); }
+  body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); line-height: 1.45; }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--en); outline-offset: 2px; }
+  .wrap { width: 100%; max-width: 760px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+
+  header .wrap { display: flex; align-items: center; gap: 4px; padding-top: calc(8px + env(safe-area-inset-top)); padding-bottom: 8px; }
+  h1 { font-size: 1.1rem; margin: 0 auto 0 0; }
+  .plain { background: none; border: 0; border-radius: 8px; min-height: 44px; padding: 0 10px; color: var(--soft); cursor: pointer; }
+  .plain:hover { color: var(--ink); }
+  #update { color: var(--en); font-weight: 700; }
+
+  #settings { border-block: 1px solid var(--line); background: var(--card); }
+  #settings .wrap { display: grid; gap: 14px; padding-top: 14px; padding-bottom: 16px; }
+  #settings label { display: grid; gap: 4px; font-weight: 600; }
+  #settings small { font-weight: 400; color: var(--soft); }
+  #settings input, #settings select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); width: 100%; font-size: 16px; }
+
+  main { flex: 1; overflow-y: auto; min-height: 0; }
+  main .wrap { padding-top: 12px; padding-bottom: 20px; }
+  #empty { padding: 7vh 0; display: grid; gap: 18px; }
+  #empty p { margin: 0; font-size: 1.35rem; font-weight: 600; color: var(--c); text-wrap: balance; }
+
+  .entry { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; overflow-wrap: anywhere; }
+  .entry.live { border-style: dashed; }
+  .src { padding: 12px 14px; color: var(--soft); }
+  .out { display: flex; gap: 8px; align-items: center; padding: 10px 6px 10px 14px; border-top: 1px solid var(--line); }
+  .out > div { flex: 1; min-width: 0; }
+  .tag { display: block; font-size: .8rem; font-weight: 700; color: var(--c); }
+  .txt { font-size: 1.35rem; font-weight: 500; }
+  .txt.wait { color: var(--soft); }
+  .txt.fail { font-size: 1rem; color: var(--soft); }
+  .say { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--c); cursor: pointer; display: grid; place-items: center; }
+  .say:hover { background: var(--bg); }
+  .say svg, .mic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  footer { border-top: 1px solid var(--line); background: var(--card); }
+  footer .wrap { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  #status { margin: 0 0 8px; min-height: 1.45em; font-size: .92rem; color: var(--soft); }
+  #status.error { color: var(--id); font-weight: 600; }
+  .mics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mic { min-height: 76px; padding: 8px 4px; border: 2px solid var(--c); border-radius: 14px; background: none; color: var(--c); font-weight: 700; cursor: pointer; display: grid; place-items: center; align-content: center; gap: 4px; }
+  .mic[aria-pressed="true"] { background: var(--c); color: var(--on); }
+  .mic[aria-pressed="true"] svg { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.25); } }
+  #form { display: flex; gap: 8px; margin-top: 10px; }
+  #form select, #form input { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 10px; font-size: 16px; }
+  #form input { flex: 1; min-width: 0; }
+  #form button { min-height: 44px; border: 0; border-radius: 10px; padding: 0 14px; background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .mic svg { animation: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Tiga Bahasa</h1>
+    <button class="plain" id="update" type="button" hidden>Perbarui</button>
+    <button class="plain" id="clear" type="button" hidden>Hapus</button>
+    <button class="plain" id="toggle" type="button" aria-expanded="false" aria-controls="settings">Pengaturan</button>
+  </div>
+</header>
+
+<section id="settings" hidden>
+  <div class="wrap">
+    <label>Bacakan otomatis
+      <select id="auto">
+        <option value="">Mati</option>
+        <option value="zh">Terjemahan 中文</option>
+        <option value="en">Terjemahan English</option>
+        <option value="id">Terjemahan Indonesia</option>
+        <option value="all">Semua terjemahan</option>
+      </select>
+      <small>Mikrofon berhenti sebentar saat suara diputar.</small>
+    </label>
+    <label>Email untuk MyMemory (opsional)
+      <input id="email" type="email" autocomplete="email" placeholder="nama@contoh.com">
+      <small>Menaikkan kuota terjemahan gratis harian. Disimpan di browser ini dan dikirim ke MyMemory.</small>
+    </label>
+  </div>
+</section>
+
+<main id="scroll">
+  <div class="wrap">
+    <div id="empty">
+      <p data-l="id" lang="id">Ketuk bahasa Anda, lalu bicara.</p>
+      <p data-l="zh" lang="zh-Hant-TW">請點選您的語言，然後開始說話。</p>
+      <p data-l="en" lang="en">Tap your language, then speak.</p>
+    </div>
+    <div id="log" aria-live="polite"></div>
+    <div id="live"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p id="status" role="status"></p>
+    <div class="mics" id="mics"></div>
+    <form id="form">
+      <select id="typeLang" aria-label="Bahasa teks">
+        <option value="id">ID</option><option value="zh">中文</option><option value="en">EN</option>
+      </select>
+      <input id="text" aria-label="Teks untuk diterjemahkan" placeholder="Atau ketik di sini" autocomplete="off">
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+/* ---------- Bahasa: speech = kode suara, api = MyMemory, local = penerjemah bawaan Chrome ---------- */
+const LANGS = {
+  zh: { name: '中文（台灣）', speech: 'zh-TW', api: 'zh-TW', local: 'zh-Hant', listening: '請說中文…' },
+  en: { name: 'English',     speech: 'en-US', api: 'en',    local: 'en',      listening: 'Listening in English…' },
+  id: { name: 'Indonesia',   speech: 'id-ID', api: 'id',    local: 'id',      listening: 'Mendengarkan bahasa Indonesia…' },
+};
+const PAUSE_MS = 1400; // jeda hening sebelum kalimat dianggap selesai
+
+const $ = id => document.getElementById(id);
+const others = lang => Object.keys(LANGS).filter(l => l !== lang);
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+function icon(d) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24');
+  s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(s.namespaceURI, 'path');
+  p.setAttribute('d', d);
+  s.append(p);
+  return s;
+}
+const MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
+const SPEAKER = 'M4 9v6h4l5 4V5L8 9H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11';
+function status(msg, isError) {
+  $('status').textContent = msg;
+  $('status').classList.toggle('error', !!isError);
+}
+
+/* ---------- Terjemahan ---------- */
+const localReady = new Map();   // "id>en" -> Translator yang siap dipakai
+const localAsked = new Set();
+const cache = new Map();
+
+// Chrome desktop punya penerjemah di perangkat. Dipanggil saat tombol diketuk
+// karena browser mewajibkan ketukan pengguna untuk mengunduh model.
+async function prepareLocal(from) {
+  if (!('Translator' in self)) return;
+  await Promise.all(others(from).map(async to => {
+    const key = from + '>' + to;
+    if (localAsked.has(key)) return;
+    localAsked.add(key);
+    try {
+      const pair = { sourceLanguage: LANGS[from].local, targetLanguage: LANGS[to].local };
+      if (await Translator.availability(pair) === 'unavailable') return;
+      localReady.set(key, await Translator.create(pair));
+    } catch { localAsked.delete(key); }
+  }));
+}
+
+// MyMemory menerima maksimal 500 byte per permintaan.
+function chunks(text, max = 450) {
+  const size = s => new TextEncoder().encode(s).length;
+  const out = [];
+  let cur = '';
+  for (const part of text.match(/[^\s，。！？、]+[\s，。！？、]*|[\s，。！？、]+/g) || []) {
+    for (const piece of size(part) > max ? Array.from(part) : [part]) {
+      if (cur && size(cur + piece) > max) { out.push(cur); cur = ''; }
+      cur += piece;
+    }
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+
+async function online(text, from, to) {
+  const parts = await Promise.all(chunks(text).map(async q => {
+    const p = new URLSearchParams({ q, langpair: LANGS[from].api + '|' + LANGS[to].api });
+    const email = store.get('email');
+    if (email) p.set('de', email);
+    let res;
+    try { res = await fetch('https://api.mymemory.translated.net/get?' + p); }
+    catch { throw new Error('Tidak bisa terhubung. Periksa internet Anda.'); }
+    const data = await res.json().catch(() => ({}));
+    const t = data.responseData && data.responseData.translatedText;
+    if (res.status === 429 || +data.responseStatus === 429 || /^MYMEMORY WARNING/i.test(t || ''))
+      throw new Error('Kuota gratis hari ini habis. Isi email di Pengaturan atau coba lagi besok.');
+    if (!res.ok || +data.responseStatus !== 200 || !t)
+      throw new Error('Layanan terjemahan sedang bermasalah.');
+    return new DOMParser().parseFromString(t, 'text/html').documentElement.textContent;
+  }));
+  return parts.join(to === 'zh' ? '' : ' ');
+}
+
+async function translate(text, from, to) {
+  const key = from + '>' + to, ck = key + text;
+  if (cache.has(ck)) return cache.get(ck);
+  let result;
+  if (localReady.has(key)) {
+    try { result = await localReady.get(key).translate(text); } catch {}
+  }
+  if (!result) result = await online(text, from, to);
+  if (cache.size > 300) cache.clear();
+  cache.set(ck, result);
+  return result;
+}
+
+/* ---------- Tampilan percakapan ---------- */
+function card(lang, text, targets) {
+  const box = el('article', 'entry');
+  const src = el('div', 'src');
+  src.dataset.l = lang;
+  const said = el('span', '', text);
+  said.lang = LANGS[lang].speech;
+  src.append(el('span', 'tag', LANGS[lang].name), said);
+  box.append(src);
+  const outs = {};
+  for (const to of targets) {
+    const row = el('div', 'out');
+    row.dataset.l = to;
+    const body = el('div');
+    const txt = el('div', 'txt wait', '…');
+    txt.lang = LANGS[to].speech;
+    body.append(el('span', 'tag', LANGS[to].name), txt);
+    row.append(body);
+    box.append(row);
+    outs[to] = { row, txt };
+  }
+  return { box, said, outs };
+}
+function scrollDown() { $('scroll').scrollTop = $('scroll').scrollHeight; }
+
+async function addEntry(lang, text) {
+  text = text.trim();
+  if (!text) return;
+  $('empty').hidden = true;
+  $('clear').hidden = false;
+  const c = card(lang, text, others(lang));
+  $('log').append(c.box);
+  scrollDown();
+  await Promise.all(others(lang).map(to => fill(c.outs[to], text, lang, to)));
+}
+async function fill(out, text, from, to) {
+  try {
+    const t = await translate(text, from, to);
+    out.txt.className = 'txt';
+    out.txt.textContent = t;
+    const b = el('button', 'say');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Bacakan ' + LANGS[to].name);
+    b.append(icon(SPEAKER));
+    b.onclick = () => say(t, to);
+    out.row.append(b);
+    const auto = $('auto').value;
+    if (out.row.isConnected && (auto === to || auto === 'all')) say(t, to);
+  } catch (e) {
+    out.txt.className = 'txt fail';
+    out.txt.textContent = e.message + ' ';
+    const retry = el('button', 'plain', 'Coba lagi');
+    retry.type = 'button';
+    retry.onclick = () => { out.txt.className = 'txt wait'; out.txt.textContent = '…'; fill(out, text, from, to); };
+    out.txt.append(retry);
+  }
+  scrollDown();
+}
+
+/* Teks sementara saat orang masih bicara. Terjemahannya ikut bergerak hanya
+   bila penerjemah di perangkat siap, supaya kuota MyMemory tidak cepat habis. */
+let live = null, liveSeq = 0;
+function showLive(lang, text) {
+  if (!text) { live = null; liveSeq++; $('live').replaceChildren(); return; }
+  $('empty').hidden = true;
+  const targets = others(lang).filter(to => localReady.has(lang + '>' + to));
+  if (!live || live.lang !== lang || live.n !== targets.length) {
+    live = card(lang, text, targets);
+    live.lang = lang; live.n = targets.length;
+    live.box.classList.add('live');
+    $('live').replaceChildren(live.box);
+  }
+  live.said.textContent = text;
+  const seq = ++liveSeq, view = live;
+  for (const to of targets) {
+    localReady.get(lang + '>' + to).translate(text).then(t => {
+      if (seq === liveSeq) view.outs[to].txt.textContent = t;
+    }).catch(() => {});
+  }
+  scrollDown();
+}
+
+/* ---------- Mikrofon dan suara ----------
+   want  = bahasa yang diminta pengguna (null = mati)
+   cur   = sesi pengenalan suara yang sedang berjalan
+   queue = teks yang menunggu dibacakan
+   sync() menyamakan keadaan nyata dengan keadaan yang diminta. */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const isAndroid = /Android/i.test(navigator.userAgent);
+const isMobile = isAndroid || /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let want = null, cur = null, speaking = null, quickEnds = 0, wake = null;
+const queue = [];
+
+function sync() {
+  if (cur) {
+    if (queue.length || cur.lang !== want) cur.stop();
+  } else if (!speaking) {
+    if (queue.length) speakNext();
+    else if (want) listen(want);
+  }
+  for (const b of $('mics').children) b.setAttribute('aria-pressed', String(b.dataset.l === want));
+}
+
+function listen(lang) {
+  const r = new SR();
+  const born = Date.now();
+  let done = 0, pending = '', timer = 0, ended = false;
+  r.lang = LANGS[lang].speech;
+  r.interimResults = true;
+  r.continuous = !isMobile; // mode continuous di ponsel sering mengulang kata
+
+  const finish = () => {
+    if (ended) return;
+    ended = true;
+    clearTimeout(timer);
+    const rest = pending;
+    pending = '';
+    showLive(lang, '');
+    addEntry(lang, rest);
+    cur = null;
+    quickEnds = Date.now() - born < 400 ? quickEnds + 1 : 0;
+    if (want && quickEnds >= 5) { quickEnds = 0; fail('Mikrofon terus terputus. Tutup aplikasi lain yang memakainya, lalu coba lagi.'); }
+    setTimeout(sync, 120);
+  };
+  const session = {
+    lang, stopping: false,
+    stop() {
+      if (session.stopping) return;
+      session.stopping = true;
+      try { r.stop(); } catch {}
+      // Sebagian browser tidak mengirim "end", jadi jangan menunggu selamanya.
+      setTimeout(() => { if (!ended) { try { r.abort(); } catch {} finish(); } }, 1500);
+    },
+  };
+  r.onresult = e => {
+    if (ended) return;
+    pending = '';
+    for (let i = done; i < e.results.length; i++) {
+      const res = e.results[i], text = res[0].transcript;
+      // Android kadang menandai hasil sementara sebagai final dengan confidence 0.
+      if (res.isFinal && !(isAndroid && res[0].confidence === 0) && !pending) {
+        done = i + 1;
+        addEntry(lang, text);
+      } else pending += text;
+    }
+    showLive(lang, pending);
+    clearTimeout(timer);
+    if (pending) timer = setTimeout(() => session.stop(), PAUSE_MS);
+  };
+  r.onerror = e => {
+    if (e.error === 'no-speech' || e.error === 'aborted') return;
+    fail({
+      'not-allowed': 'Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini di pengaturan browser.',
+      'service-not-allowed': 'Pengenalan suara dimatikan di perangkat ini. Di iPhone, aktifkan Dikte atau Siri.',
+      'audio-capture': 'Mikrofon tidak ditemukan.',
+      'network': 'Pengenalan suara butuh internet. Periksa koneksi Anda.',
+      'language-not-supported': 'Browser ini belum mendukung suara ' + LANGS[lang].name + '.',
+    }[e.error] || 'Pengenalan suara gagal (' + e.error + ').');
+  };
+  r.onend = finish;
+  cur = session;
+  try { r.start(); status(LANGS[lang].listening); }
+  catch { cur = null; ended = true; fail('Mikrofon tidak bisa dimulai. Ketuk lagi untuk mencoba.'); }
+}
+
+function fail(msg) { want = null; status(msg, true); keepAwake(false); sync(); }
+
+function say(text, lang) {
+  if (!('speechSynthesis' in window)) return status('Browser ini tidak bisa membacakan teks.', true);
+  queue.push({ text, lang });
+  sync();
+}
+function speakNext() {
+  const { text, lang } = queue.shift();
+  const u = new SpeechSynthesisUtterance(text);
+  speaking = u;
+  u.lang = LANGS[lang].speech;
+  const voice = speechSynthesis.getVoices().find(v => v.lang.replace('_', '-').toLowerCase() === u.lang.toLowerCase());
+  if (voice) u.voice = voice;
+  const next = () => {
+    if (speaking !== u) return;
+    clearTimeout(guard);
+    speaking = null;
+    status('');
+    setTimeout(sync, 200);
+  };
+  const guard = setTimeout(() => { speechSynthesis.cancel(); next(); }, 5000 + text.length * 350);
+  u.onend = next;
+  u.onerror = next;
+  status('Membacakan ' + LANGS[lang].name + '…');
+  speechSynthesis.speak(u);
+}
+
+async function keepAwake(on) {
+  try {
+    if (on && !wake && navigator.wakeLock) {
+      wake = await navigator.wakeLock.request('screen');
+      wake.addEventListener('release', () => { wake = null; });
+      if (!want) wake.release();
+    } else if (!on && wake) await wake.release();
+  } catch {}
+}
+
+/* ---------- Tombol ---------- */
+for (const l of ['id', 'zh', 'en']) {
+  const b = el('button', 'mic');
+  b.type = 'button';
+  b.dataset.l = l;
+  b.lang = LANGS[l].speech;
+  b.setAttribute('aria-pressed', 'false');
+  b.append(icon(MIC), el('span', '', LANGS[l].name));
+  b.disabled = !SR;
+  if (!SR) b.style.opacity = .45;
+  b.onclick = () => {
+    want = want === l ? null : l;
+    quickEnds = 0;
+    status('');
+    if (want) {
+      prepareLocal(l);
+      // iPhone hanya mengizinkan suara otomatis bila pernah dipicu ketukan.
+      if ($('auto').value && 'speechSynthesis' in window && !speaking && !speechSynthesis.speaking)
+        speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    }
+    keepAwake(!!want);
+    sync();
+  };
+  $('mics').append(b);
+}
+if (!SR) status('Browser ini belum mendukung suara. Pakai Chrome, Edge, atau Safari, atau ketik teksnya.', true);
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const text = $('text').value;
+  if (!text.trim()) return;
+  $('text').value = '';
+  prepareLocal($('typeLang').value);
+  addEntry($('typeLang').value, text);
+};
+$('clear').onclick = () => {
+  queue.length = 0;
+  if (speaking) speechSynthesis.cancel();
+  $('log').replaceChildren();
+  $('clear').hidden = true;
+  $('empty').hidden = !!live;
+};
+$('toggle').onclick = () => {
+  const open = $('settings').hidden;
+  $('settings').hidden = !open;
+  $('toggle').setAttribute('aria-expanded', String(open));
+  $('toggle').textContent = open ? 'Tutup' : 'Pengaturan';
+};
+$('auto').value = store.get('auto');
+$('auto').onchange = () => store.set('auto', $('auto').value);
+$('email').value = store.get('email');
+$('email').onchange = () => { if ($('email').checkValidity()) store.set('email', $('email').value.trim()); };
+
+/* ---------- Pembaruan otomatis ----------
+   Membandingkan tanggal file di server dengan halaman yang sedang terbuka.
+   Dimuat ulang sendiri bila aplikasi menganggur; bila ada percakapan,
+   tombol "Perbarui" muncul supaya percakapan tidak hilang. */
+const loadedAt = Date.parse(document.lastModified);
+async function checkUpdate() {
+  if (!location.protocol.startsWith('http')) return;
+  try {
+    const res = await fetch(location.pathname, { cache: 'no-cache' });
+    const stamp = res.headers.get('Last-Modified');
+    if (!res.ok || !(Date.parse(stamp) > loadedAt + 1000)) return;
+    await res.text();
+    const idle = !want && !cur && !speaking && !queue.length && !$('log').children.length && !$('text').value && $('settings').hidden;
+    let tried = true; // hanya sekali per versi, supaya tidak memuat ulang terus
+    try { tried = sessionStorage.getItem('update') === stamp; if (idle) sessionStorage.setItem('update', stamp); } catch {}
+    if (idle && !tried) location.reload();
+    else $('update').hidden = false;
+  } catch {}
+}
+$('update').onclick = () => location.reload();
+checkUpdate();
+setInterval(checkUpdate, 10 * 60 * 1000);
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) checkUpdate();
+  if (document.hidden && want) { want = null; status('Mikrofon dimatikan karena halaman ditinggalkan.'); sync(); }
+});
+</script>
+</body>
+</html>
