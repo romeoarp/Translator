@@ -28,7 +28,8 @@ import java.util.ArrayList;
  *
  * Pengenalan suara Android berakhir sendiri setiap kali ada jeda. Ada dua cara menyambungnya:
  *  - "fed" (Android 13+): aplikasi merekam sendiri tanpa henti dan mengalirkan suaranya ke pengenal.
- *    Suara selama pergantian sesi tersimpan di antrean, jadi tidak ada yang hilang.
+ *    Suara selama pergantian sesi tersimpan di antrean, jadi tidak ada yang hilang. Sesi diganti
+ *    tiap belasan detik di sela ucapan, karena pengenal sering macet pada ucapan yang sangat panjang.
  *  - "plain": pengenal memakai mikrofon langsung dan segera dinyalakan ulang. Ada celah sangat singkat.
  * Bila pengenal di HP ini tidak mendukung "fed", aplikasi pindah ke "plain" dan mengingatnya.
  * Semua metode dipanggil dari thread UI, kecuali isi Recorder dan Feeder.
@@ -37,6 +38,7 @@ class Mic {
     private static final String TAG = "TigaBahasaMic";
     private static final int RATE = 16000, CHUNK = 3200;          // 0,1 detik, 16 bit mono
     private static final int QUEUE_MAX = 300, REPLAY_MAX = 50;    // 30 detik, 5 detik
+    private static final int CUT_MIN = 100, CUT_SOON = 180, CUT_MAX = 250; // ganti sesi: 10, 18, 25 detik
     private static final int LOUD = 500, LOUD_CHUNKS = 120;       // 12 detik suara tanpa hasil = tidak didukung
 
     private final MainActivity app;
@@ -132,11 +134,15 @@ class Mic {
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 5000)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 5000);
         Session s = session = new Session();
+        mute(true); // bunyi "tut" setiap sesi baru akan mengganggu kelas
         if (fed) {
             try {
                 ParcelFileDescriptor[] pipe = ParcelFileDescriptor.createPipe();
                 s.read = pipe[0];
-                s.feeder = new Feeder(recorder, pipe[1]);
+                s.feeder = new Feeder(recorder, pipe[1], () -> ui.postDelayed(() -> {
+                    // Pengenal seharusnya menutup sesi sendiri setelah pipa habis.
+                    if (session == s && id != 0) { commit(partial); again(0); }
+                }, 4000));
                 i.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe[0])
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
                     .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
@@ -144,7 +150,6 @@ class Mic {
                     .putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE);
             } catch (IOException e) { usePlain(false); return; }
         } else {
-            mute(true); // bunyi "tut" setiap sesi baru akan mengganggu kelas
             if (Build.VERSION.SDK_INT >= 33)
                 i.putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION,
                     RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS);
@@ -292,7 +297,7 @@ class Mic {
 
     /** Merekam tanpa henti ke antrean, apa pun yang terjadi pada sesi pengenal. */
     private class Recorder extends Thread {
-        private final ArrayDeque<byte[]> queue = new ArrayDeque<>();
+        private final ArrayDeque<Chunk> queue = new ArrayDeque<>();
         private AudioRecord rec;
         private java.io.InputStream test; // hanya build debug: rekaman pengganti mikrofon
         private volatile boolean on = true;
@@ -314,8 +319,16 @@ class Mic {
             try {
                 int size = Math.max(AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO,
                     AudioFormat.ENCODING_PCM_16BIT), CHUNK * 10);
-                rec = new AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE,
-                    AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size);
+                // CAMCORDER disetel pabrik untuk suara dari jauh, VOICE_RECOGNITION untuk suara dekat.
+                int[] sources = maxGain > 20
+                    ? new int[] { MediaRecorder.AudioSource.CAMCORDER, MediaRecorder.AudioSource.VOICE_RECOGNITION }
+                    : new int[] { MediaRecorder.AudioSource.VOICE_RECOGNITION };
+                for (int source : sources) {
+                    if (rec != null) rec.release();
+                    rec = new AudioRecord(source, RATE,
+                        AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size);
+                    if (rec.getState() == AudioRecord.STATE_INITIALIZED) break;
+                }
                 if (rec.getState() != AudioRecord.STATE_INITIALIZED) { rec.release(); return false; }
                 rec.startRecording();
             } catch (RuntimeException e) { Log.w(TAG, "record", e); return false; }
@@ -339,7 +352,7 @@ class Mic {
                     ui.post(() -> { if (recorder == this && !heard && networkFailures == 0) usePlain(true); });
                 synchronized (queue) {
                     if (queue.size() >= QUEUE_MAX) queue.poll();
-                    queue.add(b);
+                    queue.add(new Chunk(b, gain.speech == 0 ? 0 : v / gain.speech));
                     queue.notifyAll();
                 }
             }
@@ -372,7 +385,7 @@ class Mic {
         }
 
         /** null bila perekaman selesai dan antrean kosong. */
-        byte[] take(Feeder f) throws InterruptedException {
+        Chunk take(Feeder f) throws InterruptedException {
             synchronized (queue) {
                 while (queue.isEmpty()) {
                     if (!on || f.closed) return null;
@@ -381,10 +394,16 @@ class Mic {
                 return f.closed ? null : queue.poll();
             }
         }
-        void putBack(ArrayDeque<byte[]> chunks) {
+        void putBack(ArrayDeque<Chunk> chunks) {
             synchronized (queue) { while (!chunks.isEmpty()) queue.addFirst(chunks.pollLast()); }
         }
         void close() { on = false; }
+    }
+
+    private static class Chunk {
+        final byte[] pcm;
+        final double loud;   // dibanding suara pembicara: 1 = sedang bicara, mendekati 0 = diam
+        Chunk(byte[] pcm, double loud) { this.pcm = pcm; this.loud = loud; }
     }
 
     /**
@@ -393,7 +412,8 @@ class Mic {
      */
     private static class Gain {
         private static final double TARGET = 2500; // rata-rata amplitudo suara yang dituju
-        private double lastIn, lastOut, speech;
+        private double lastIn, lastOut;
+        double speech;
         double noise = 200;
         volatile double now = 1;
 
@@ -431,20 +451,28 @@ class Mic {
     private static class Feeder extends Thread {
         private final Recorder from;
         private final ParcelFileDescriptor pipe;
-        private final ArrayDeque<byte[]> after = new ArrayDeque<>(); // dikirim setelah pengenal berhenti mendengar
+        private final Runnable onCut;
+        private final ArrayDeque<Chunk> after = new ArrayDeque<>(); // dikirim setelah pengenal berhenti mendengar
         private boolean marked;
         volatile boolean closed;
 
-        Feeder(Recorder from, ParcelFileDescriptor pipe) { this.from = from; this.pipe = pipe; }
+        Feeder(Recorder from, ParcelFileDescriptor pipe, Runnable onCut) { this.from = from; this.pipe = pipe; this.onCut = onCut; }
 
         @Override public void run() {
             try (OutputStream out = new ParcelFileDescriptor.AutoCloseOutputStream(pipe)) {
-                byte[] b;
+                Chunk b;
+                int sent = 0, calm = 0;
                 while ((b = from.take(this)) != null) {
                     synchronized (after) {
                         if (marked) { if (after.size() >= REPLAY_MAX) after.poll(); after.add(b); }
                     }
-                    out.write(b);
+                    out.write(b.pcm);
+                    sent++;
+                    calm = b.loud < 0.35 ? calm + 1 : 0;
+                    if (sent >= CUT_MIN && calm >= 3 || sent >= CUT_SOON && b.loud < 0.5 || sent >= CUT_MAX) {
+                        onCut.run(); // pipa tertutup di bawah; sisa suara menunggu sesi berikutnya
+                        break;
+                    }
                 }
             } catch (IOException | InterruptedException ignored) { }
         }

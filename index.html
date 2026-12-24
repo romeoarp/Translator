@@ -737,7 +737,7 @@ $('auto').onchange = () => store.set('read', $('auto').value);
 if (NATIVE && NATIVE.setGain) {
   $('gainBox').hidden = false;
   $('gain').value = store.get('gain') || '12';
-  $('gain').onchange = () => { store.set('gain', $('gain').value); NATIVE.setGain(+$('gain').value); };
+  $('gain').onchange = () => { store.set('gain', $('gain').value); NATIVE.setGain(+$('gain').value); if (cur) cur.stop(); };
   NATIVE.setGain(+$('gain').value);
 }
 $('email').value = store.get('email');
