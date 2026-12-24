@@ -130,6 +130,43 @@
 <script>
 'use strict';
 
+/* ---------- Aplikasi Android ----------
+   WebView tidak punya Web Speech API. Di dalam APK, mikrofon dan suara
+   disediakan oleh MainActivity.java lewat window.AndroidNative. */
+const NATIVE = window.AndroidNative;
+if (NATIVE) {
+  let seq = 0, mic = null, utter = null;
+  const Recognition = class {
+    start() { this.id = ++seq; mic = this; NATIVE.start(this.id, this.lang); }
+    stop() { NATIVE.stop(); }
+    abort() { if (mic === this) { mic = null; NATIVE.abort(); } }
+  };
+  const define = (name, value) => Object.defineProperty(window, name, { value, configurable: true, writable: true });
+  define('SpeechRecognition', Recognition);
+  define('webkitSpeechRecognition', Recognition);
+  define('SpeechSynthesisUtterance', class { constructor(text) { this.text = text; } });
+  define('speechSynthesis', {
+    speaking: false,
+    getVoices: () => [],
+    speak(u) { if (u.text) { utter = u; u.id = ++seq; NATIVE.speak(u.id, u.text, u.lang); } },
+    cancel() { const u = utter; utter = null; NATIVE.stopSpeaking(); if (u) u.onend(); },
+  });
+  window.onNative = ({ type, id, text }) => {
+    if (type === 'update') return applyUpdate();
+    if (type === 'ttsEnd' || type === 'ttsError') {
+      const u = utter;
+      if (!u || u.id !== id) return;
+      utter = null;
+      return type === 'ttsEnd' ? u.onend() : u.onerror({ error: 'language-unavailable' });
+    }
+    const r = mic;
+    if (!r || r.id !== id) return;
+    if (type === 'error') r.onerror({ error: text });
+    else if (type === 'end') { mic = null; r.onend(); }
+    else r.onresult({ results: [Object.assign([{ transcript: text, confidence: 1 }], { isFinal: type === 'final' })] });
+  };
+}
+
 /* ---------- Bahasa: speech = kode suara, api = MyMemory, local = penerjemah bawaan Chrome ---------- */
 const LANGS = {
   zh: { name: '中文（台灣）', speech: 'zh-TW', api: 'zh-TW', local: 'zh-Hant', listening: '請說中文…' },
@@ -386,7 +423,11 @@ function listen(lang) {
   };
   r.onerror = e => {
     if (e.error === 'no-speech' || e.error === 'aborted') return;
-    fail({
+    fail((NATIVE && {
+      'not-allowed': 'Izin mikrofon ditolak. Buka Setelan HP → Aplikasi → Tiga Bahasa → Izin, lalu izinkan Mikrofon.',
+      'service-not-allowed': 'Pengenalan suara tidak tersedia. Pasang atau aktifkan aplikasi Google di HP ini.',
+      'language-not-supported': 'HP ini belum mendukung suara ' + LANGS[lang].name + '. Perbarui aplikasi Google.',
+    }[e.error]) || {
       'not-allowed': 'Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini di pengaturan browser.',
       'service-not-allowed': 'Pengenalan suara dimatikan di perangkat ini. Di iPhone, aktifkan Dikte atau Siri.',
       'audio-capture': 'Mikrofon tidak ditemukan.',
@@ -423,12 +464,16 @@ function speakNext() {
   };
   const guard = setTimeout(() => { speechSynthesis.cancel(); next(); }, 5000 + text.length * 350);
   u.onend = next;
-  u.onerror = next;
+  u.onerror = e => {
+    next();
+    if (!['interrupted', 'canceled'].includes(e.error)) status('Suara ' + LANGS[lang].name + ' belum tersedia di perangkat ini.', true);
+  };
   status('Membacakan ' + LANGS[lang].name + '…');
   speechSynthesis.speak(u);
 }
 
 async function keepAwake(on) {
+  if (NATIVE) return NATIVE.keepAwake(on);
   try {
     if (on && !wake && navigator.wakeLock) {
       wake = await navigator.wakeLock.request('screen');
@@ -496,21 +541,28 @@ $('email').onchange = () => { if ($('email').checkValidity()) store.set('email',
    Dimuat ulang sendiri bila aplikasi menganggur; bila ada percakapan,
    tombol "Perbarui" muncul supaya percakapan tidak hilang. */
 const loadedAt = Date.parse(document.lastModified);
+const isIdle = () => !want && !cur && !speaking && !queue.length && !$('log').children.length && !$('text').value && $('settings').hidden;
+const reload = () => NATIVE ? NATIVE.reload() : location.reload();
+function applyUpdate() { // dipanggil aplikasi Android setelah versi baru terunduh
+  if (isIdle()) reload();
+  else $('update').hidden = false;
+}
 async function checkUpdate() {
+  if (NATIVE) return NATIVE.checkUpdate();
   if (!location.protocol.startsWith('http')) return;
   try {
     const res = await fetch(location.pathname, { cache: 'no-cache' });
     const stamp = res.headers.get('Last-Modified');
     if (!res.ok || !(Date.parse(stamp) > loadedAt + 1000)) return;
     await res.text();
-    const idle = !want && !cur && !speaking && !queue.length && !$('log').children.length && !$('text').value && $('settings').hidden;
+    const idle = isIdle();
     let tried = true; // hanya sekali per versi, supaya tidak memuat ulang terus
     try { tried = sessionStorage.getItem('update') === stamp; if (idle) sessionStorage.setItem('update', stamp); } catch {}
-    if (idle && !tried) location.reload();
+    if (idle && !tried) reload();
     else $('update').hidden = false;
   } catch {}
 }
-$('update').onclick = () => location.reload();
+$('update').onclick = reload;
 checkUpdate();
 setInterval(checkUpdate, 10 * 60 * 1000);
 

@@ -2,16 +2,27 @@
 
 Aplikasi web terjemahan suara langsung antara **Mandarin Taiwan (中文)**, **Inggris**, dan **Indonesia**. Satu orang bicara, terjemahan ke dua bahasa lainnya langsung muncul.
 
-Hanya satu file HTML: tanpa server, tanpa instalasi, tanpa API key.
+Tersedia sebagai aplikasi Android dan aplikasi web. Tanpa server sendiri, tanpa API key.
 
-## Pasang di GitHub Pages
+## Download APK Android
+
+**[Download TigaBahasa.apk](https://github.com/romeoarp/Translator/raw/main/TigaBahasa.apk)** (Android 7 atau lebih baru)
+
+1. Buka file yang terunduh. Jika diminta, izinkan browser memasang aplikasi dari sumber ini.
+2. Ketuk **Instal**, buka **Tiga Bahasa**, lalu izinkan mikrofon.
+
+Pengenalan suara dan pembaca teks memakai layanan bawaan HP, biasanya dari Google.
+
+## Versi web (GitHub Pages)
 
 1. Buka **Settings → Pages**. Di bagian **Branch**, pilih `main` dan `/ (root)`, lalu **Save**.
 2. Tunggu beberapa menit, lalu buka <https://romeoarp.github.io/Translator/>.
 
 ## Pembaruan otomatis
 
-Setiap perubahan di branch `main` diterbitkan ulang oleh GitHub Pages dalam beberapa menit. Aplikasi yang sedang terbuka memeriksa versi baru saat dibuka, saat kembali ke layar, dan setiap 10 menit. Jika sedang tidak dipakai, aplikasi memuat ulang sendiri. Jika ada percakapan, tombol **Perbarui** muncul supaya percakapan tidak hilang.
+**APK:** aplikasi mengambil `index.html` terbaru dari branch `main` repo ini, jadi perubahan tampilan dan fitur masuk tanpa memasang ulang. APK baru hanya perlu dipasang jika folder `android/` berubah.
+
+**Web:** setiap perubahan di branch `main` diterbitkan ulang oleh GitHub Pages dalam beberapa menit. Aplikasi yang sedang terbuka memeriksa versi baru saat dibuka, saat kembali ke layar, dan setiap 10 menit. Jika sedang tidak dipakai, aplikasi memuat ulang sendiri. Jika ada percakapan, tombol **Perbarui** muncul supaya percakapan tidak hilang.
 
 ## Cara pakai
 
@@ -42,3 +53,7 @@ Mikrofon hanya berfungsi lewat HTTPS (GitHub Pages sudah HTTPS) atau `localhost`
 ## Privasi
 
 Suara diproses oleh layanan pengenalan suara browser (misalnya Google atau Apple). Teks dikirim ke MyMemory, kecuali saat penerjemah di perangkat dipakai. Jangan masukkan informasi rahasia. Percakapan tidak disimpan oleh aplikasi ini dan hilang saat halaman dimuat ulang.
+
+## Membuat APK sendiri
+
+Kode Android ada di `android/`. Langkahnya ada di awal `android/build.sh`.
