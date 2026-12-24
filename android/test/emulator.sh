@@ -22,12 +22,11 @@ adb push /tmp/test.pcm /data/local/tmp/ && adb shell chmod 644 /data/local/tmp/t
 adb shell run-as $A cp /data/local/tmp/test.pcm files/test.pcm
 adb exec-out screencap -p > out/1-buka.png
 adb shell am force-stop $A; adb shell am start -W -n $A/.MainActivity; sleep 8
-adb forward tcp:9222 localabstract:webview_devtools_remote_$(adb shell pidof $A | tr -d '\r')
 pip install -q websocket-client
 timeout 900 python3 -u android/test/page.py 2>&1 | tee out/page.log
 adb exec-out screencap -p > out/3-akhir.png
 adb logcat -d > /tmp/log.txt
-grep -iE "TigaBahasa|AndroidRuntime|FATAL|mlkit|translat|DownloadManager|firebase|RecognitionService|SpeechRecog" /tmp/log.txt | cut -c1-400 | tail -300 > out/logcat.txt
+grep -iE "TigaBahasa|AndroidRuntime|FATAL|Killing|Force stopping|am_kill|lowmemory|has died|mlkit|translat|DownloadManager|firebase|RecognitionService|SpeechRecog" /tmp/log.txt | cut -c1-400 | tail -300 > out/logcat.txt
 adb logcat -b crash -d | cut -c1-300 | tail -40 > out/crash.txt
 adb shell dumpsys package com.google.android.googlequicksearchbox | grep -m2 version >> out/logcat.txt
 exit 0

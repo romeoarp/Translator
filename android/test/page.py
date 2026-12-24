@@ -1,7 +1,15 @@
 import json, subprocess, time, urllib.request
 from websocket import create_connection
-url = json.load(urllib.request.urlopen('http://localhost:9222/json'))[0]['webSocketDebuggerUrl']
-ws = create_connection(url, suppress_origin=True, timeout=60)
+A = 'io.github.romeoarp.translator'
+def adb(c): return subprocess.run('adb ' + c, shell=True, capture_output=True, text=True).stdout.strip()
+for attempt in range(12): # sistem emulator yang baru menyala kadang mematikan aplikasi
+    try:
+        if not adb(f'shell pidof {A}'): print('mulai', adb(f'shell am start -W -n {A}/.MainActivity')[:20]); time.sleep(8)
+        adb('forward tcp:9222 localabstract:webview_devtools_remote_' + adb(f'shell pidof {A}'))
+        url = json.load(urllib.request.urlopen('http://localhost:9222/json', timeout=10))[0]['webSocketDebuggerUrl']
+        ws = create_connection(url, suppress_origin=True, timeout=60)
+        break
+    except Exception as e: print('ulang', e); time.sleep(10)
 n = 0
 def js(code):
     global n
