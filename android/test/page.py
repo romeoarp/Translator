@@ -29,7 +29,7 @@ for a, b, text in [('zh', 'id', '今天我們要講經濟學的基本概念。�
 subprocess.run('adb exec-out screencap -p > out/2-terjemah.png', shell=True)
 for gain in (1, 12, 40):
     js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({gain}); window.lv=[]; window._on=window._on||onNative; window.onNative=m=>{{if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
-    time.sleep(85)
+    time.sleep(130)
     if gain == 12: subprocess.run('adb exec-out screencap -p > out/2-kuliah.png', shell=True)
     js("if (want) $('mic').click()")
     time.sleep(4)
