@@ -366,7 +366,8 @@ class Mic {
         }
 
         private int readTest(byte[] b) {
-            try { Thread.sleep(100); test.read(b); } catch (IOException | InterruptedException ignored) { }
+            // Emulator lebih lambat dari HP: tunggu pengenal supaya tidak ada audio yang terbuang.
+            try { do Thread.sleep(100); while (on && queue.size() > 10); test.read(b); } catch (IOException | InterruptedException ignored) { }
             return b.length;
         }
 

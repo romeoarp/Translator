@@ -36,10 +36,16 @@ for a, b, text in [('zh', 'id', '今天我們要講經濟學的基本概念。�
     print(js("[...document.querySelectorAll('.txt')].pop().textContent"), '|', js("[...document.querySelectorAll('.err')].pop().textContent"))
 subprocess.run('adb exec-out screencap -p > out/2-terjemah.png', shell=True)
 events = {}
-for file, gain in (('pelan', 1), ('pelan', 12), ('jauh', 1), ('jauh', 12)):
+# Terjemahan dan animasi dimatikan supaya CPU emulator cukup untuk pengenal suara.
+js("refresh = p => { p.said.textContent = joinSegs(p); p.soon.textContent = ' ' + p.interim; }; document.head.append(Object.assign(document.createElement('style'), {textContent: '*{animation:none!important;transition:none!important}'}))")
+for file, gain in (('jauh', 1), ('jauh', 12), ('pelan', 1), ('pelan', 12), ('jauh', 1), ('jauh', 12)):
     adb(f'shell run-as {A} cp /data/local/tmp/{file}.pcm files/test.pcm')
     js(f"$('log').replaceChildren(); para=null; $('clear').hidden=true; setPair('en','id'); NATIVE.setGain({gain}); window.lv=[]; window.evs=[]; window.t0=Date.now(); window._on=window._on||onNative; window.onNative=m=>{{if(['partial','final','quiet','end','error'].includes(m.type))evs.push([Date.now()-t0,m.type,m.text]);if(m.type=='level')lv.push(+m.text);if(m.type=='mode')window.md=m.text;_on(m)}}; $('mic').click()")
-    time.sleep(130)
+    start = time.time()
+    while time.time() - start < 230:
+        time.sleep(3)
+        idle = js("Date.now() - t0 - (evs.filter(e => e[1] != 'quiet').pop() || [0])[0]")
+        if time.time() - start > 45 and idle > 15000: break
     if file == 'jauh': subprocess.run('adb exec-out screencap -p > out/2-kuliah.png', shell=True)
     js("if (want) $('mic').click()")
     time.sleep(4)
@@ -50,5 +56,5 @@ for file, gain in (('pelan', 1), ('pelan', 12), ('jauh', 1), ('jauh', 12)):
     hit = sum(m.size for m in difflib.SequenceMatcher(None, ref, norm(src), False).get_matching_blocks())
     events[f'{file}-{gain}'] = js('evs')
     json.dump(events, open('out/events.json', 'w'), ensure_ascii=False)
-    print('GAIN', file, gain, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
+    print('GAIN', round(time.time() - start), 'detik', file, gain, js('md'), 'kata benar', hit, 'dari', len(ref), 'level', js("(a=>[a[a.length>>1],Math.max(...a)].join('/'))(lv.slice().sort((x,y)=>x-y))"))
     print('SRC', src)
