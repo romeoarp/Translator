@@ -202,6 +202,9 @@ public class MainActivity extends Activity {
     /* ---------- Dipanggil dari index.html ---------- */
 
     private class Bridge {
+        @JavascriptInterface public void setGain(final int max) {
+            runOnUiThread(new Runnable() { @Override public void run() { mic.setGain(max); } });
+        }
         @JavascriptInterface public int version() { return BuildConfig.VERSION_CODE; }
         @JavascriptInterface public void prepare(final String pair, final boolean download) {
             runOnUiThread(new Runnable() { @Override public void run() { translate.prepare(pair, download); } });

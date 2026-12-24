@@ -7,8 +7,8 @@ android {
         applicationId 'io.github.romeoarp.translator'
         minSdk 24
         targetSdk 34
-        versionCode 2      // samakan dengan APK_VERSION di index.html
-        versionName '2.0'
+        versionCode 3      // samakan dengan APK_VERSION di index.html
+        versionName '2.1'
     }
     buildTypes {
         debug { ndk { abiFilters 'x86_64' } }

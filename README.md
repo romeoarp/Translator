@@ -27,7 +27,9 @@ Tersedia sebagai aplikasi Android dan aplikasi web. Tanpa server sendiri, tanpa 
 
 1. Pilih bahasa **Pembicara** dan bahasa **Terjemahan**.
 2. Ketuk **Mulai mendengarkan**. Mikrofon terus menyala sampai Anda mengetuk **Berhenti**.
-3. Gulir ke atas untuk membaca ulang. Naskah baru tetap ditambahkan di bawah.
+3. Garis hijau menunjukkan suara yang masuk. Atur **Pengaturan → Kepekaan mikrofon** sesuai jarak ke pembicara.
+4. Ketuk **Hapus** untuk memilih bagian yang mau dihapus.
+5. Gulir ke atas untuk membaca ulang. Naskah baru tetap ditambahkan di bawah.
 
 Biarkan aplikasi terbuka di layar. Mikrofon berhenti jika layar dimatikan atau Anda pindah aplikasi.
 
