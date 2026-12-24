@@ -352,7 +352,7 @@ class Mic {
                     ui.post(() -> { if (recorder == this && !heard && networkFailures == 0) usePlain(true); });
                 synchronized (queue) {
                     if (queue.size() >= QUEUE_MAX) queue.poll();
-                    queue.add(new Chunk(b, gain.speech == 0 ? 0 : v / gain.speech));
+                    queue.add(new Chunk(b, gain.speech == 0 ? 1 : v / gain.speech));
                     queue.notifyAll();
                 }
             }
@@ -412,7 +412,7 @@ class Mic {
      */
     private static class Gain {
         private static final double TARGET = 2500; // rata-rata amplitudo suara yang dituju
-        private double lastIn, lastOut;
+        private double lastIn, mid, lastOut;
         double speech;
         double noise = 200;
         volatile double now = 1;
@@ -424,14 +424,17 @@ class Mic {
             double sum = 0;
             for (int i = 0; i < n; i++) {
                 double in = (short) ((b[2 * i] & 255) | (b[2 * i + 1] << 8));
-                lastOut = 0.96 * (lastOut + in - lastIn); // buang dengung AC dan getaran di bawah ~100 Hz
+                // Buang dengung AC dan getaran di bawah ~100 Hz, dua tingkat.
+                double m = 0.96 * (mid + in - lastIn);
+                lastOut = 0.96 * (lastOut + m - mid);
+                mid = m;
                 lastIn = in;
                 x[i] = lastOut;
                 sum += Math.abs(lastOut);
             }
             double v = sum / n;
             noise = v < noise ? Math.max(1, noise * 0.7 + v * 0.3) : Math.min(noise * 1.004, 3000);
-            if (v > noise * 2) speech = v > speech ? speech * 0.5 + v * 0.5 : speech * 0.985 + v * 0.015;
+            if (v > noise * 1.7) speech = v > speech ? speech * 0.5 + v * 0.5 : speech * 0.985 + v * 0.015;
             double want = speech == 0 ? Math.min(max, 4) : Math.max(1, Math.min(max, TARGET / speech));
             double from = now, to = want < from ? want : Math.min(want, from * 1.25);
             for (int i = 0; i < n; i++) {
