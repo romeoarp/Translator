@@ -7,9 +7,6 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.speech.RecognitionListener;
-import android.speech.RecognizerIntent;
-import android.speech.SpeechRecognizer;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.webkit.JavascriptInterface;
@@ -28,7 +25,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.Locale;
 
 /**
@@ -44,8 +40,8 @@ public class MainActivity extends Activity {
     private volatile String html;
     private volatile boolean checking;
 
-    private SpeechRecognizer recognizer;
-    private int session;                 // id sesi mikrofon yang aktif, 0 = tidak ada
+    private Mic mic;
+    private Translate translate;
     private int waitId;                  // sesi yang menunggu izin mikrofon
     private String waitLang;
 
@@ -56,6 +52,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        mic = new Mic(this);
+        translate = new Translate(this);
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
         web = new WebView(this);
         web.setBackgroundColor(getResources().getColor(R.color.bg, getTheme()));
         WebSettings s = web.getSettings();
@@ -132,7 +131,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void emit(final String type, final int id, final String text) {
+    void emit(final String type, final int id, final String text) {
         runOnUiThread(new Runnable() {
             @Override public void run() {
                 if (web == null) return;
@@ -147,37 +146,12 @@ public class MainActivity extends Activity {
     /* ---------- Mikrofon ---------- */
 
     private void listen(int id, String lang) {
-        closeMic();
+        mic.abort();
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             waitId = id;
             waitLang = lang;
             requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, 1);
-            return;
-        }
-        if (!SpeechRecognizer.isRecognitionAvailable(this)) { micError(id, "service-not-allowed"); return; }
-        session = id;
-        recognizer = SpeechRecognizer.createSpeechRecognizer(this);
-        recognizer.setRecognitionListener(new Listener(id));
-        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
-        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
-        i.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-        i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1);
-        i.putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, getPackageName());
-        try { recognizer.startListening(i); }
-        catch (SecurityException e) { micError(id, "service-not-allowed"); }
-    }
-
-    private void closeMic() {
-        session = 0;
-        if (recognizer != null) { recognizer.destroy(); recognizer = null; }
-    }
-
-    private void micError(int id, String code) {
-        closeMic();
-        emit("error", id, code);
-        emit("end", id, null);
+        } else mic.start(id, lang);
     }
 
     @Override
@@ -185,48 +159,8 @@ public class MainActivity extends Activity {
         if (waitId == 0) return;
         int id = waitId;
         waitId = 0;
-        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) listen(id, waitLang);
-        else micError(id, "not-allowed");
-    }
-
-    private class Listener implements RecognitionListener {
-        private final int id;
-        Listener(int id) { this.id = id; }
-
-        private String first(Bundle b) {
-            ArrayList<String> list = b == null ? null : b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-            return list == null || list.isEmpty() ? null : list.get(0);
-        }
-        @Override public void onPartialResults(Bundle b) {
-            String t = first(b);
-            if (id == session && t != null && !t.isEmpty()) emit("partial", id, t);
-        }
-        @Override public void onResults(Bundle b) {
-            if (id != session) return;
-            String t = first(b);
-            closeMic();
-            if (t != null && !t.isEmpty()) emit("final", id, t);
-            emit("end", id, null);
-        }
-        @Override public void onError(int e) {
-            if (id != session) return;
-            String code;
-            switch (e) {
-                case 1: case 2: case 4: case 10: case 11: code = "network"; break;
-                case 3: code = "audio-capture"; break;
-                case 6: case 7: code = "no-speech"; break;
-                case 9: code = "not-allowed"; break;
-                case 12: case 13: code = "language-not-supported"; break;
-                default: code = "aborted";
-            }
-            micError(id, code);
-        }
-        @Override public void onReadyForSpeech(Bundle b) { }
-        @Override public void onBeginningOfSpeech() { }
-        @Override public void onRmsChanged(float v) { }
-        @Override public void onBufferReceived(byte[] b) { }
-        @Override public void onEndOfSpeech() { }
-        @Override public void onEvent(int t, Bundle b) { }
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) mic.start(id, waitLang);
+        else { emit("error", id, "not-allowed"); emit("end", id, null); }
     }
 
     /* ---------- Pembaca teks ---------- */
@@ -268,16 +202,23 @@ public class MainActivity extends Activity {
     /* ---------- Dipanggil dari index.html ---------- */
 
     private class Bridge {
+        @JavascriptInterface public int version() { return BuildConfig.VERSION_CODE; }
+        @JavascriptInterface public void prepare(final String pair, final boolean download) {
+            runOnUiThread(new Runnable() { @Override public void run() { translate.prepare(pair, download); } });
+        }
+        @JavascriptInterface public void translate(final int id, final String pair, final String text) {
+            runOnUiThread(new Runnable() { @Override public void run() { translate.run(id, pair, text); } });
+        }
         @JavascriptInterface public void start(final int id, final String lang) {
             runOnUiThread(new Runnable() { @Override public void run() { listen(id, lang); } });
         }
         @JavascriptInterface public void stop() {
             runOnUiThread(new Runnable() { @Override public void run() {
-                if (recognizer != null) recognizer.stopListening();
+                mic.stop();
             } });
         }
         @JavascriptInterface public void abort() {
-            runOnUiThread(new Runnable() { @Override public void run() { closeMic(); } });
+            runOnUiThread(new Runnable() { @Override public void run() { mic.abort(); } });
         }
         @JavascriptInterface public void speak(final int id, final String text, final String lang) {
             runOnUiThread(new Runnable() { @Override public void run() { MainActivity.this.speak(id, text, lang); } });
@@ -292,12 +233,12 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() { @Override public void run() { if (web != null) web.setKeepScreenOn(on); } });
         }
         @JavascriptInterface public void checkUpdate() {
-            if (checking) return;
+            if (checking || BuildConfig.DEBUG) return;
             checking = true;
             new Thread(new Runnable() { @Override public void run() { download(); } }).start();
         }
         @JavascriptInterface public void reload() {
-            runOnUiThread(new Runnable() { @Override public void run() { closeMic(); if (web != null) loadPage(); } });
+            runOnUiThread(new Runnable() { @Override public void run() { mic.abort(); if (web != null) loadPage(); } });
         }
     }
 
@@ -306,9 +247,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
-        int id = session;
-        closeMic();
-        if (id != 0) emit("end", id, null);
+        mic.finish();
         if (tts != null) tts.stop();
     }
 
@@ -317,7 +256,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        closeMic();
+        mic.abort();
+        translate.close();
         if (tts != null) tts.shutdown();
         WebView w = web;
         web = null;

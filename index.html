@@ -40,33 +40,36 @@
 
   main { flex: 1; overflow-y: auto; min-height: 0; }
   main .wrap { padding-top: 12px; padding-bottom: 20px; }
-  #empty { padding: 7vh 0; display: grid; gap: 18px; }
-  #empty p { margin: 0; font-size: 1.35rem; font-weight: 600; color: var(--c); text-wrap: balance; }
-
-  .entry { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; overflow-wrap: anywhere; }
-  .entry.live { border-style: dashed; }
-  .src { padding: 12px 14px; color: var(--soft); }
-  .out { display: flex; gap: 8px; align-items: center; padding: 10px 6px 10px 14px; border-top: 1px solid var(--line); }
-  .out > div { flex: 1; min-width: 0; }
-  .tag { display: block; font-size: .8rem; font-weight: 700; color: var(--c); }
-  .txt { font-size: 1.35rem; font-weight: 500; }
-  .txt.wait { color: var(--soft); }
-  .txt.fail { font-size: 1rem; color: var(--soft); }
+  #empty { padding: 9vh 0; margin: 0; font-size: 1.35rem; font-weight: 600; text-wrap: balance; }
+  .para { padding: 14px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .src { color: var(--soft); font-size: .95rem; }
+  .src i { font-style: normal; opacity: .7; }
+  .out { display: flex; gap: 4px; align-items: flex-start; margin-top: 6px; }
+  .txt { flex: 1; min-width: 0; font-size: 1.35rem; font-weight: 500; }
+  .err { color: var(--soft); font-size: .95rem; }
   .say { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--c); cursor: pointer; display: grid; place-items: center; }
   .say:hover { background: var(--bg); }
-  .say svg, .mic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .say svg, .mic svg, #swap svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   footer { border-top: 1px solid var(--line); background: var(--card); }
   footer .wrap { padding-top: 10px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
   #status { margin: 0 0 8px; min-height: 1.45em; font-size: .92rem; color: var(--soft); }
   #status.error { color: var(--id); font-weight: 600; }
-  .mics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .mic { min-height: 76px; padding: 8px 4px; border: 2px solid var(--c); border-radius: 14px; background: none; color: var(--c); font-weight: 700; cursor: pointer; display: grid; place-items: center; align-content: center; gap: 4px; }
-  .mic[aria-pressed="true"] { background: var(--c); color: var(--on); }
-  .mic[aria-pressed="true"] svg { animation: pulse 1.2s ease-in-out infinite; }
+  .pair { display: grid; grid-template-columns: 1fr 44px 1fr; gap: 6px; align-items: end; margin-bottom: 10px; }
+  .pair label { font-size: .8rem; color: var(--soft); display: grid; gap: 2px; min-width: 0; }
+  .pair select { min-height: 46px; width: 100%; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font-size: 16px; font-weight: 600; }
+  #swap { height: 46px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+  .mic { width: 100%; min-height: 56px; border: 0; border-radius: 14px; background: var(--zh); color: var(--on); font-weight: 700; font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .mic:disabled { opacity: .45; }
+  .mic[aria-pressed="true"] { background: var(--id); }
+  .mic[aria-pressed="true"] svg { animation: pulse 1.6s ease-in-out infinite; }
+  #notice { background: var(--card); border-bottom: 1px solid var(--line); }
+  #notice .wrap { display: flex; align-items: center; gap: 12px; padding-top: 10px; padding-bottom: 10px; font-size: .95rem; }
+  #notice span { flex: 1; }
+  #notice a, #notice button { flex: none; min-height: 44px; display: grid; place-items: center; padding: 0 16px; border: 0; border-radius: 10px; background: var(--en); color: var(--on); font-weight: 700; text-decoration: none; cursor: pointer; }
   @keyframes pulse { 50% { transform: scale(1.25); } }
   #form { display: flex; gap: 8px; margin-top: 10px; }
-  #form select, #form input { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 10px; font-size: 16px; }
+  #form input { min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); padding: 0 10px; font-size: 16px; }
   #form input { flex: 1; min-width: 0; }
   #form button { min-height: 44px; border: 0; border-radius: 10px; padding: 0 14px; background: var(--ink); color: var(--bg); font-weight: 600; cursor: pointer; }
   @media (prefers-reduced-motion: reduce) { .mic svg { animation: none !important; } }
@@ -84,15 +87,9 @@
 
 <section id="settings" hidden>
   <div class="wrap">
-    <label>Bacakan otomatis
-      <select id="auto">
-        <option value="">Mati</option>
-        <option value="zh">Terjemahan 中文</option>
-        <option value="en">Terjemahan English</option>
-        <option value="id">Terjemahan Indonesia</option>
-        <option value="all">Semua terjemahan</option>
-      </select>
-      <small>Mikrofon berhenti sebentar saat suara diputar.</small>
+    <label>Bacakan terjemahan otomatis
+      <select id="auto"><option value="">Mati</option><option value="1">Nyala</option></select>
+      <small>Untuk kuliah sebaiknya mati: mikrofon berhenti selama suara diputar.</small>
     </label>
     <label>Email untuk MyMemory (opsional)
       <input id="email" type="email" autocomplete="email" placeholder="nama@contoh.com">
@@ -100,27 +97,25 @@
     </label>
   </div>
 </section>
+<div id="notice" role="status" hidden><div class="wrap"></div></div>
 
 <main id="scroll">
   <div class="wrap">
-    <div id="empty">
-      <p data-l="id" lang="id">Ketuk bahasa Anda, lalu bicara.</p>
-      <p data-l="zh" lang="zh-Hant-TW">請點選您的語言，然後開始說話。</p>
-      <p data-l="en" lang="en">Tap your language, then speak.</p>
-    </div>
-    <div id="log" aria-live="polite"></div>
-    <div id="live"></div>
+    <p id="empty">Pilih bahasa pembicara dan bahasa terjemahan, lalu ketuk Mulai.</p>
+    <div id="log"></div>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
     <p id="status" role="status"></p>
-    <div class="mics" id="mics"></div>
+    <div class="pair">
+      <label>Pembicara<select id="from"></select></label>
+      <button id="swap" type="button" aria-label="Tukar bahasa"></button>
+      <label>Terjemahan<select id="to"></select></label>
+    </div>
+    <button class="mic" id="mic" type="button" aria-pressed="false"></button>
     <form id="form">
-      <select id="typeLang" aria-label="Bahasa teks">
-        <option value="id">ID</option><option value="zh">中文</option><option value="en">EN</option>
-      </select>
       <input id="text" aria-label="Teks untuk diterjemahkan" placeholder="Atau ketik di sini" autocomplete="off">
       <button type="submit">Kirim</button>
     </form>
@@ -137,7 +132,7 @@ const NATIVE = window.AndroidNative;
 if (NATIVE) {
   let seq = 0, mic = null, utter = null;
   const Recognition = class {
-    start() { this.id = ++seq; mic = this; NATIVE.start(this.id, this.lang); }
+    start() { this.id = ++seq; this.finals = 0; mic = this; NATIVE.start(this.id, this.lang); }
     stop() { NATIVE.stop(); }
     abort() { if (mic === this) { mic = null; NATIVE.abort(); } }
   };
@@ -153,6 +148,7 @@ if (NATIVE) {
   });
   window.onNative = ({ type, id, text }) => {
     if (type === 'update') return applyUpdate();
+    if (type.startsWith('mt')) return onNativeMT(type, id, text);
     if (type === 'ttsEnd' || type === 'ttsError') {
       const u = utter;
       if (!u || u.id !== id) return;
@@ -161,22 +157,33 @@ if (NATIVE) {
     }
     const r = mic;
     if (!r || r.id !== id) return;
-    if (type === 'error') r.onerror({ error: text });
+    if (type === 'quiet') { r.hears = true; if (text === '1') r.quietAt = Date.now(); } // keheningan asli dari mikrofon
+    else if (type === 'error') r.onerror({ error: text });
     else if (type === 'end') { mic = null; r.onend(); }
-    else r.onresult({ results: [Object.assign([{ transcript: text, confidence: 1 }], { isFinal: type === 'final' })] });
+    else {
+      const results = [];
+      results[r.finals] = Object.assign([{ transcript: text, confidence: 1 }], { isFinal: type === 'final' });
+      if (type === 'final') r.finals++;
+      r.onresult({ results });
+    }
   };
 }
 
 /* ---------- Bahasa: speech = kode suara, api = MyMemory, local = penerjemah bawaan Chrome ---------- */
 const LANGS = {
-  zh: { name: '中文（台灣）', speech: 'zh-TW', api: 'zh-TW', local: 'zh-Hant', listening: '請說中文…' },
+  zh: { name: '中文 (台灣)', speech: 'zh-TW', api: 'zh-TW', local: 'zh-Hant', listening: '請說中文…' },
   en: { name: 'English',     speech: 'en-US', api: 'en',    local: 'en',      listening: 'Listening in English…' },
   id: { name: 'Indonesia',   speech: 'id-ID', api: 'id',    local: 'id',      listening: 'Mendengarkan bahasa Indonesia…' },
 };
-const PAUSE_MS = 1400; // jeda hening sebelum kalimat dianggap selesai
+const PARA = { zh: 90, en: 260, id: 260 }; // panjang paragraf sebelum pindah ke paragraf baru
+const PARA_GAP = 15000;                     // atau setelah hening selama ini
+const PAUSE = { quiet: 600, unknown: 1600, loud: 3000 }; // ms tanpa teks baru yang dianggap akhir kalimat
+const LAG = 1800; // teks bisa muncul selambat ini setelah ucapannya
+const LONG = { zh: 60, en: 30, id: 30 };    // aksara atau kata; lebih dari ini dipotong walau tanpa jeda
+const APK_VERSION = 2;                      // versionCode APK terbaru
+const APK_URL = 'https://github.com/romeoarp/Translator/raw/main/TigaBahasa.apk';
 
 const $ = id => document.getElementById(id);
-const others = lang => Object.keys(LANGS).filter(l => l !== lang);
 const store = {
   get(k) { try { return localStorage.getItem(k) || ''; } catch { return ''; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -197,6 +204,7 @@ function icon(d) {
   return s;
 }
 const MIC = 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
+const SWAP = 'M7 4L3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7';
 const SPEAKER = 'M4 9v6h4l5 4V5L8 9H4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11';
 function status(msg, isError) {
   $('status').textContent = msg;
@@ -204,24 +212,60 @@ function status(msg, isError) {
 }
 
 /* ---------- Terjemahan ---------- */
-const localReady = new Map();   // "id>en" -> Translator yang siap dipakai
+const localReady = new Map();   // "id>en" -> fungsi penerjemah di perangkat yang siap dipakai
 const localAsked = new Set();
 const cache = new Map();
 
-// Chrome desktop punya penerjemah di perangkat. Dipanggil saat tombol diketuk
-// karena browser mewajibkan ketukan pengguna untuk mengunduh model.
-async function prepareLocal(from) {
-  if (!('Translator' in self)) return;
-  await Promise.all(others(from).map(async to => {
-    const key = from + '>' + to;
-    if (localAsked.has(key)) return;
-    localAsked.add(key);
-    try {
-      const pair = { sourceLanguage: LANGS[from].local, targetLanguage: LANGS[to].local };
-      if (await Translator.availability(pair) === 'unavailable') return;
-      localReady.set(key, await Translator.create(pair));
-    } catch { localAsked.delete(key); }
-  }));
+/* Penerjemah di perangkat: tanpa kuota dan teks tidak dikirim ke mana pun.
+   Android memakai ML Kit lewat APK, Chrome desktop memakai Translator API. */
+async function prepareLocal(from, to, tapped) {
+  const key = from + '>' + to;
+  if (localReady.has(key)) return;
+  if (NATIVE) { if (NATIVE.prepare) NATIVE.prepare(key, !!tapped); return; }
+  if (!tapped || !('Translator' in self) || localAsked.has(key)) return;
+  localAsked.add(key);
+  try {
+    const pair = { sourceLanguage: LANGS[from].local, targetLanguage: LANGS[to].local };
+    if (await Translator.availability(pair) === 'unavailable') return;
+    const t = await Translator.create(pair);
+    localReady.set(key, text => t.translate(text));
+  } catch { localAsked.delete(key); }
+}
+
+const mtWaiting = new Map();
+let mtSeq = 0;
+function onNativeMT(type, id, text) {
+  const now = $('from').value + '>' + $('to').value;
+  if (type === 'mtText' || type === 'mtFail') {
+    const w = mtWaiting.get(id);
+    mtWaiting.delete(id);
+    if (w) type === 'mtText' ? w.resolve(text) : w.reject(new Error('Penerjemah di HP gagal.'));
+  } else if (type === 'mtReady') {
+    localReady.set(text, t => new Promise((resolve, reject) => {
+      mtWaiting.set(++mtSeq, { resolve, reject });
+      NATIVE.translate(mtSeq, text, t);
+    }));
+    if (text === now) notice();
+    if (para && para.from + '>' + para.to === text) refresh(para);
+  } else if (text !== now) return;
+  else if (type === 'mtNeed') notice('Untuk kuliah, unduh penerjemah ke HP: tanpa kuota (±30 MB per bahasa, sekali saja).', 'Unduh', download);
+  else if (type === 'mtLoading') notice('Mengunduh penerjemah ke HP… Biarkan aplikasi terbuka.');
+  else if (type === 'mtError') notice('Unduhan gagal. Periksa internet dan ruang penyimpanan.', 'Coba lagi', download);
+}
+function download() { prepareLocal($('from').value, $('to').value, true); }
+function notice(text, label, action) {
+  const box = $('notice').firstElementChild;
+  box.replaceChildren();
+  // APK lama tidak punya penerjemah di HP dan mikrofon tanpa jeda.
+  const old = NATIVE && (NATIVE.version ? NATIVE.version() : 1) < APK_VERSION;
+  if (old) { text = 'Ada APK baru: mikrofon untuk kuliah dan terjemahan tanpa kuota.'; label = 'Unduh'; }
+  $('notice').hidden = !text;
+  if (!text) return;
+  box.append(el('span', '', text));
+  if (!label) return;
+  const b = el(old ? 'a' : 'button', '', label);
+  if (old) b.href = APK_URL; else { b.type = 'button'; b.onclick = action; }
+  box.append(b);
 }
 
 // MyMemory menerima maksimal 500 byte per permintaan.
@@ -258,99 +302,138 @@ async function online(text, from, to) {
   return parts.join(to === 'zh' ? '' : ' ');
 }
 
-async function translate(text, from, to) {
-  const key = from + '>' + to, ck = key + text;
-  if (cache.has(ck)) return cache.get(ck);
-  let result;
-  if (localReady.has(key)) {
-    try { result = await localReady.get(key).translate(text); } catch {}
+async function onlineCached(text, from, to) {
+  const key = from + '>' + to + text;
+  if (!cache.has(key)) {
+    const t = await online(text, from, to);
+    if (cache.size > 300) cache.clear();
+    cache.set(key, t);
   }
-  if (!result) result = await online(text, from, to);
-  if (cache.size > 300) cache.clear();
-  cache.set(ck, result);
-  return result;
+  return cache.get(key);
 }
 
-/* ---------- Tampilan percakapan ---------- */
-function card(lang, text, targets) {
-  const box = el('article', 'entry');
-  const src = el('div', 'src');
-  src.dataset.l = lang;
-  const said = el('span', '', text);
-  said.lang = LANGS[lang].speech;
-  src.append(el('span', 'tag', LANGS[lang].name), said);
-  box.append(src);
-  const outs = {};
-  for (const to of targets) {
-    const row = el('div', 'out');
-    row.dataset.l = to;
-    const body = el('div');
-    const txt = el('div', 'txt wait', '…');
+/* ---------- Naskah ----------
+   Ucapan disambung menjadi paragraf yang mengalir. Dengan penerjemah di
+   perangkat, seluruh paragraf diterjemahkan ulang selagi orang bicara, jadi
+   kalimat yang terpotong tetap punya konteks. Tanpa itu, tiap potongan
+   diterjemahkan sekali saja lewat MyMemory untuk menghemat kuota. */
+let para = null;
+const local = p => p.localBad ? null : localReady.get(p.from + '>' + p.to);
+const joinOut = (parts, lang) => parts.filter(Boolean).join(lang === 'zh' ? '' : ' ');
+// Pengenal suara tidak memberi tanda baca. Titik di setiap jeda membantu penerjemah.
+function sentence(text, lang, middle) {
+  if (lang !== 'zh' && !middle) text = text[0].toUpperCase() + text.slice(1);
+  return /[。！？.!?]$/.test(text) ? text : text + (lang === 'zh' ? '。' : '.');
+}
+const joinSegs = p => joinOut(p.segs.map(s => s.text), p.from);
+
+/* Memotong hasil yang terus memanjang: token = satu aksara Han atau satu kata. */
+const tokens = text => [...text.matchAll(/[\u3400-\u9fff]|[^\s\u3400-\u9fff]+/g)];
+function dropTokens(text, n) {
+  const t = tokens(text);
+  return n <= 0 ? text : n >= t.length ? '' : text.slice(t[n].index);
+}
+
+function currentPara(from) {
+  const to = $('to').value, now = Date.now();
+  if (para && (para.from !== from || para.to !== to || now - para.at > PARA_GAP)) para = null;
+  if (!para) {
+    const box = el('article', 'para'), src = el('div', 'src'), said = el('span'), soon = el('i');
+    const out = el('div', 'out'), txt = el('div', 'txt'), err = el('div', 'err');
+    src.lang = LANGS[from].speech;
     txt.lang = LANGS[to].speech;
-    body.append(el('span', 'tag', LANGS[to].name), txt);
-    row.append(body);
-    box.append(row);
-    outs[to] = { row, txt };
-  }
-  return { box, said, outs };
-}
-function scrollDown() { $('scroll').scrollTop = $('scroll').scrollHeight; }
-
-async function addEntry(lang, text) {
-  text = text.trim();
-  if (!text) return;
-  $('empty').hidden = true;
-  $('clear').hidden = false;
-  const c = card(lang, text, others(lang));
-  $('log').append(c.box);
-  scrollDown();
-  await Promise.all(others(lang).map(to => fill(c.outs[to], text, lang, to)));
-}
-async function fill(out, text, from, to) {
-  try {
-    const t = await translate(text, from, to);
-    out.txt.className = 'txt';
-    out.txt.textContent = t;
+    src.append(said, soon);
     const b = el('button', 'say');
     b.type = 'button';
-    b.setAttribute('aria-label', 'Bacakan ' + LANGS[to].name);
+    b.dataset.l = to;
+    b.setAttribute('aria-label', 'Bacakan terjemahan');
     b.append(icon(SPEAKER));
-    b.onclick = () => say(t, to);
-    out.row.append(b);
-    const auto = $('auto').value;
-    if (out.row.isConnected && (auto === to || auto === 'all')) say(t, to);
-  } catch (e) {
-    out.txt.className = 'txt fail';
-    out.txt.textContent = e.message + ' ';
-    const retry = el('button', 'plain', 'Coba lagi');
-    retry.type = 'button';
-    retry.onclick = () => { out.txt.className = 'txt wait'; out.txt.textContent = '…'; fill(out, text, from, to); };
-    out.txt.append(retry);
+    out.append(txt, b);
+    box.append(src, out, err);
+    const p = para = { from, to, segs: [], interim: '', box, said, soon, txt, err };
+    b.onclick = () => { if (p.txt.textContent) say(p.txt.textContent, to); };
+    $('log').append(box);
+    $('empty').hidden = true;
+    $('clear').hidden = false;
   }
-  scrollDown();
+  para.at = now;
+  return para;
 }
 
-/* Teks sementara saat orang masih bicara. Terjemahannya ikut bergerak hanya
-   bila penerjemah di perangkat siap, supaya kuota MyMemory tidak cepat habis. */
-let live = null, liveSeq = 0;
-function showLive(lang, text) {
-  if (!text) { live = null; liveSeq++; $('live').replaceChildren(); return; }
-  $('empty').hidden = true;
-  const targets = others(lang).filter(to => localReady.has(lang + '>' + to));
-  if (!live || live.lang !== lang || live.n !== targets.length) {
-    live = card(lang, text, targets);
-    live.lang = lang; live.n = targets.length;
-    live.box.classList.add('live');
-    $('live').replaceChildren(live.box);
+// Ikut turun hanya bila pembaca memang sedang di bawah, supaya bisa membaca ulang.
+function keepScroll(change) {
+  const m = $('scroll'), stick = m.scrollHeight - m.scrollTop - m.clientHeight < 140;
+  change();
+  if (stick) m.scrollTop = m.scrollHeight;
+}
+
+function setInterim(from, text) {
+  if (!text && !(para && para.interim)) return;
+  const p = text ? currentPara(from) : para;
+  if (p.interim === text) return;
+  p.interim = text;
+  refresh(p);
+}
+function addFinal(from, text, cut) {
+  text = text.trim();
+  if (!text) return;
+  const p = currentPara(from), last = p.segs[p.segs.length - 1];
+  if (!cut) text = sentence(text, from, last && last.cut);
+  const seg = { text, cut };
+  p.interim = '';
+  p.segs.push(seg);
+  if (joinSegs(p).length > PARA[from]) para = null;
+  refresh(p);
+  if ($('auto').value) {
+    const fn = local(p);
+    (fn ? fn(text) : onlineCached(text, from, p.to)).then(t => { if (p.box.isConnected) say(t, p.to); }).catch(() => {});
   }
-  live.said.textContent = text;
-  const seq = ++liveSeq, view = live;
-  for (const to of targets) {
-    localReady.get(lang + '>' + to).translate(text).then(t => {
-      if (seq === liveSeq) view.outs[to].txt.textContent = t;
-    }).catch(() => {});
+}
+
+function refresh(p) {
+  keepScroll(() => {
+    p.said.textContent = joinSegs(p);
+    p.soon.textContent = (p.segs.length && p.interim ? ' ' : '') + p.interim;
+  });
+  if (local(p)) refreshLocal(p); else refreshOnline(p);
+}
+async function refreshLocal(p) {
+  if (p.busy) { p.dirty = true; return; }
+  p.busy = true;
+  do {
+    p.dirty = false;
+    const text = joinOut([joinSegs(p), p.interim], p.from);
+    if (!text) break;
+    try {
+      const t = await local(p)(text);
+      keepScroll(() => { p.txt.textContent = t; p.err.textContent = ''; });
+    } catch { p.localBad = true; }
+  } while (p.dirty && !p.localBad);
+  p.busy = false;
+  if (p.localBad) refreshOnline(p);
+}
+function refreshOnline(p) {
+  for (const s of p.segs) {
+    if (s.t || s.busy || s.error) continue;
+    s.busy = true;
+    onlineCached(s.text, p.from, p.to)
+      .then(t => { s.t = t; }, e => { s.error = e.message; })
+      .then(() => { s.busy = false; showOnline(p); });
   }
-  scrollDown();
+  showOnline(p);
+}
+function showOnline(p) {
+  if (local(p)) return; // penerjemah di perangkat sudah mengambil alih
+  keepScroll(() => {
+    p.txt.textContent = joinOut(p.segs.map(s => s.t || (s.busy ? '…' : '')), p.to);
+    p.err.textContent = '';
+    const bad = p.segs.find(s => s.error);
+    if (!bad) return;
+    const b = el('button', 'plain', 'Coba lagi');
+    b.type = 'button';
+    b.onclick = () => { for (const s of p.segs) s.error = ''; p.localBad = false; refresh(p); };
+    p.err.append(bad.error + ' ', b);
+  });
 }
 
 /* ---------- Mikrofon dan suara ----------
@@ -372,13 +455,16 @@ function sync() {
     if (queue.length) speakNext();
     else if (want) listen(want);
   }
-  for (const b of $('mics').children) b.setAttribute('aria-pressed', String(b.dataset.l === want));
+  $('mic').setAttribute('aria-pressed', String(!!want));
+  $('mic').lastChild.textContent = want ? 'Berhenti' : 'Mulai mendengarkan';
+  $('form').hidden = !!want; // ruang layar untuk naskah
 }
 
 function listen(lang) {
   const r = new SR();
   const born = Date.now();
   let done = 0, pending = '', timer = 0, ended = false;
+  let lastPending = '', frozen = 0, pause = 0; // jumlah token hasil sementara yang sudah masuk naskah
   r.lang = LANGS[lang].speech;
   r.interimResults = true;
   r.continuous = !isMobile; // mode continuous di ponsel sering mengulang kata
@@ -387,14 +473,14 @@ function listen(lang) {
     if (ended) return;
     ended = true;
     clearTimeout(timer);
+    clearTimeout(pause);
     const rest = pending;
     pending = '';
-    showLive(lang, '');
-    addEntry(lang, rest);
+    if (rest) addFinal(lang, rest); else setInterim(lang, '');
     cur = null;
     quickEnds = Date.now() - born < 400 ? quickEnds + 1 : 0;
     if (want && quickEnds >= 5) { quickEnds = 0; fail('Mikrofon terus terputus. Tutup aplikasi lain yang memakainya, lalu coba lagi.'); }
-    setTimeout(sync, 120);
+    setTimeout(sync, NATIVE || isMobile ? 0 : 120);
   };
   const session = {
     lang, stopping: false,
@@ -403,7 +489,7 @@ function listen(lang) {
       session.stopping = true;
       try { r.stop(); } catch {}
       // Sebagian browser tidak mengirim "end", jadi jangan menunggu selamanya.
-      setTimeout(() => { if (!ended) { try { r.abort(); } catch {} finish(); } }, 1500);
+      setTimeout(() => { if (!ended) { try { r.abort(); } catch {} finish(); } }, NATIVE ? 2500 : 1500);
     },
   };
   r.onresult = e => {
@@ -414,12 +500,36 @@ function listen(lang) {
       // Android kadang menandai hasil sementara sebagai final dengan confidence 0.
       if (res.isFinal && !(isAndroid && res[0].confidence === 0) && !pending) {
         done = i + 1;
-        addEntry(lang, text);
+        addFinal(lang, dropTokens(text, frozen));
+        frozen = Math.max(0, frozen - tokens(text).length);
       } else pending += text;
     }
-    showLive(lang, pending);
+    // Kalimat dipotong di jeda bicara, tanpa menghentikan mikrofon.
+    pending = dropTokens(pending, frozen);
+    const freeze = (n, cut) => {
+      const rest = dropTokens(pending, n);
+      frozen += n;
+      addFinal(lang, pending.slice(0, pending.length - rest.length), cut);
+      setInterim(lang, pending = rest);
+    };
+    if (tokens(pending).length > LONG[lang] + 8) freeze(LONG[lang], true);
+    if (pending !== lastPending) {
+      clearTimeout(pause);
+      const since = Date.now();
+      const check = () => {
+        // Mikrofon hening sesaat sebelum teks berhenti bertambah: akhir kalimat.
+        const kind = !r.hears ? 'unknown' : r.quietAt > since - LAG ? 'quiet' : 'loud';
+        if (ended || tokens(pending).length < 4) return;
+        if (Date.now() - since >= PAUSE[kind]) { r.quietAt = 0; freeze(tokens(pending).length, kind === 'loud'); }
+        else pause = setTimeout(check, 150);
+      };
+      if (pending) pause = setTimeout(check, PAUSE.quiet);
+    }
+    lastPending = pending;
+    setInterim(lang, pending);
     clearTimeout(timer);
-    if (pending) timer = setTimeout(() => session.stop(), PAUSE_MS);
+    // Safari kadang tidak pernah menandai hasil sebagai final.
+    if (pending && isMobile && !NATIVE) timer = setTimeout(() => session.stop(), 3500);
   };
   r.onerror = e => {
     if (e.error === 'no-speech' || e.error === 'aborted') return;
@@ -484,30 +594,44 @@ async function keepAwake(on) {
 }
 
 /* ---------- Tombol ---------- */
-for (const l of ['id', 'zh', 'en']) {
-  const b = el('button', 'mic');
-  b.type = 'button';
-  b.dataset.l = l;
-  b.lang = LANGS[l].speech;
-  b.setAttribute('aria-pressed', 'false');
-  b.append(icon(MIC), el('span', '', LANGS[l].name));
-  b.disabled = !SR;
-  if (!SR) b.style.opacity = .45;
-  b.onclick = () => {
-    want = want === l ? null : l;
-    quickEnds = 0;
-    status('');
-    if (want) {
-      prepareLocal(l);
-      // iPhone hanya mengizinkan suara otomatis bila pernah dipicu ketukan.
-      if ($('auto').value && 'speechSynthesis' in window && !speaking && !speechSynthesis.speaking)
-        speechSynthesis.speak(new SpeechSynthesisUtterance(''));
-    }
-    keepAwake(!!want);
-    sync();
-  };
-  $('mics').append(b);
+for (const id of ['from', 'to'])
+  for (const l of ['zh', 'en', 'id']) $(id).append(new Option(LANGS[l].name, l));
+$('swap').append(icon(SWAP));
+$('mic').append(icon(MIC), el('span', '', 'Mulai mendengarkan'));
+$('mic').disabled = !SR;
+
+function setPair(from, to) {
+  $('from').value = from;
+  $('to').value = to;
+  store.set('pair', from + '>' + to);
+  notice();
+  prepareLocal(from, to, !!want);
+  if (want && want !== from) { want = from; quickEnds = 0; }
+  sync();
 }
+let [lastFrom, lastTo] = /^(zh|en|id)>(?!\1)(zh|en|id)$/.test(store.get('pair')) ? store.get('pair').split('>') : ['zh', 'id'];
+function pairChanged(e) {
+  let from = $('from').value, to = $('to').value;
+  // Bahasa yang sama dipilih dua kali berarti tukar.
+  if (from === to) { if (e.target.id === 'from') to = lastFrom; else from = lastTo; }
+  [lastFrom, lastTo] = [from, to];
+  setPair(from, to);
+}
+$('from').onchange = $('to').onchange = pairChanged;
+$('swap').onclick = () => { [lastFrom, lastTo] = [lastTo, lastFrom]; setPair(lastFrom, lastTo); };
+$('mic').onclick = () => {
+  want = want ? null : $('from').value;
+  quickEnds = 0;
+  status('');
+  if (want) {
+    if (!NATIVE) prepareLocal(want, $('to').value, true);
+    // iPhone hanya mengizinkan suara otomatis bila pernah dipicu ketukan.
+    if ($('auto').value && 'speechSynthesis' in window && !speaking && !speechSynthesis.speaking)
+      speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+  }
+  keepAwake(!!want);
+  sync();
+};
 if (!SR) status('Browser ini belum mendukung suara. Pakai Chrome, Edge, atau Safari, atau ketik teksnya.', true);
 
 $('form').onsubmit = e => {
@@ -515,15 +639,17 @@ $('form').onsubmit = e => {
   const text = $('text').value;
   if (!text.trim()) return;
   $('text').value = '';
-  prepareLocal($('typeLang').value);
-  addEntry($('typeLang').value, text);
+  if (!NATIVE) prepareLocal($('from').value, $('to').value, true);
+  addFinal($('from').value, text);
+  para = null;
 };
 $('clear').onclick = () => {
   queue.length = 0;
   if (speaking) speechSynthesis.cancel();
   $('log').replaceChildren();
+  para = null;
   $('clear').hidden = true;
-  $('empty').hidden = !!live;
+  $('empty').hidden = false;
 };
 $('toggle').onclick = () => {
   const open = $('settings').hidden;
@@ -531,8 +657,8 @@ $('toggle').onclick = () => {
   $('toggle').setAttribute('aria-expanded', String(open));
   $('toggle').textContent = open ? 'Tutup' : 'Pengaturan';
 };
-$('auto').value = store.get('auto');
-$('auto').onchange = () => store.set('auto', $('auto').value);
+$('auto').value = store.get('read');
+$('auto').onchange = () => store.set('read', $('auto').value);
 $('email').value = store.get('email');
 $('email').onchange = () => { if ($('email').checkValidity()) store.set('email', $('email').value.trim()); };
 
@@ -565,6 +691,8 @@ async function checkUpdate() {
 $('update').onclick = reload;
 checkUpdate();
 setInterval(checkUpdate, 10 * 60 * 1000);
+
+setPair(lastFrom, lastTo);
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) checkUpdate();

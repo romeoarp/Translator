@@ -1,6 +1,6 @@
 # Tiga Bahasa
 
-Aplikasi web terjemahan suara langsung antara **Mandarin Taiwan (中文)**, **Inggris**, dan **Indonesia**. Satu orang bicara, terjemahan ke dua bahasa lainnya langsung muncul.
+Terjemahan suara langsung untuk kuliah dan percakapan, antara **Mandarin Taiwan**, **Inggris**, dan **Indonesia**. Pilih dua bahasa, ketuk **Mulai mendengarkan**, dan terjemahannya mengalir selama orang bicara.
 
 Tersedia sebagai aplikasi Android dan aplikasi web. Tanpa server sendiri, tanpa API key.
 
@@ -10,8 +10,7 @@ Tersedia sebagai aplikasi Android dan aplikasi web. Tanpa server sendiri, tanpa 
 
 1. Buka file yang terunduh. Jika diminta, izinkan browser memasang aplikasi dari sumber ini.
 2. Ketuk **Instal**, buka **Tiga Bahasa**, lalu izinkan mikrofon.
-
-Pengenalan suara dan pembaca teks memakai layanan bawaan HP, biasanya dari Google.
+3. Ketuk **Unduh** di bagian atas aplikasi untuk memasang penerjemah di HP (sekitar 30 MB per bahasa, sekali saja). Lakukan sebelum kuliah, sebaiknya lewat Wi-Fi.
 
 ## Versi web (GitHub Pages)
 
@@ -26,11 +25,11 @@ Pengenalan suara dan pembaca teks memakai layanan bawaan HP, biasanya dari Googl
 
 ## Cara pakai
 
-1. Ketuk tombol bahasa orang yang akan bicara, lalu izinkan mikrofon.
-2. Bicara. Setelah jeda singkat, terjemahannya muncul.
-3. Ketuk bahasa lain saat lawan bicara ganti, atau ketuk tombol yang sama untuk berhenti.
+1. Pilih bahasa **Pembicara** dan bahasa **Terjemahan**.
+2. Ketuk **Mulai mendengarkan**. Mikrofon terus menyala sampai Anda mengetuk **Berhenti**.
+3. Gulir ke atas untuk membaca ulang. Naskah baru tetap ditambahkan di bawah.
 
-Ikon speaker membacakan terjemahan. Pembacaan otomatis bisa dinyalakan di **Pengaturan**. Teks juga bisa diketik.
+Biarkan aplikasi terbuka di layar. Mikrofon berhenti jika layar dimatikan atau Anda pindah aplikasi.
 
 ## Browser
 
@@ -44,16 +43,17 @@ Mikrofon hanya berfungsi lewat HTTPS (GitHub Pages sudah HTTPS) atau `localhost`
 
 ## Batasan
 
-- Bahasa pembicara harus dipilih. Pengenalan suara browser tidak mendeteksi bahasa secara otomatis.
-- Butuh internet.
-- Terjemahan memakai [MyMemory](https://mymemory.translated.net/doc/usagelimits.php), yang punya kuota gratis harian. Mengisi email di Pengaturan menaikkan kuotanya.
-- Di Chrome desktop yang mendukung Translator API, terjemahan berjalan di perangkat, tanpa kuota, dan ikut bergerak selagi orang bicara.
-- Hasil terjemahan mesin bisa salah. Jangan diandalkan untuk urusan medis, hukum, atau kontrak.
+- Bahasa pembicara harus dipilih, tidak terdeteksi otomatis.
+- Pengenalan suara butuh internet, kecuali paket suara offline Google sudah terpasang di HP.
+- Mikrofon tanpa jeda butuh Android 13 atau lebih baru. Di Android lama dan versi web di HP, ada celah singkat setiap kali pengenalan suara dimulai ulang.
+- Tanpa penerjemah di HP, terjemahan memakai [MyMemory](https://mymemory.translated.net/doc/usagelimits.php) yang kuota hariannya terlalu kecil untuk kuliah.
+- Di Android 9 ke bawah, terjemahan **ke** Mandarin selalu lewat MyMemory.
+- Hasil pengenalan dan terjemahan mesin bisa salah, terutama istilah khusus dan nama.
 
 ## Privasi
 
-Suara diproses oleh layanan pengenalan suara browser (misalnya Google atau Apple). Teks dikirim ke MyMemory, kecuali saat penerjemah di perangkat dipakai. Jangan masukkan informasi rahasia. Percakapan tidak disimpan oleh aplikasi ini dan hilang saat halaman dimuat ulang.
+Suara diproses oleh layanan pengenalan suara HP atau browser (misalnya Google atau Apple). Dengan penerjemah di HP, teks diterjemahkan di HP itu sendiri; tanpa itu, teks dikirim ke MyMemory. Naskah tidak disimpan dan hilang saat aplikasi ditutup. Minta izin dosen sebelum memakai aplikasi ini di kelas.
 
 ## Membuat APK sendiri
 
-Kode Android ada di `android/`. Langkahnya ada di awal `android/build.sh`.
+Workflow **APK** di tab Actions membangun APK tanpa tanda tangan ke branch `apk-output`. Naikkan `versionCode` di `android/app/build.gradle` dan `APK_VERSION` di `index.html`, lalu tanda tangani dengan kunci yang sama memakai `apksigner`.
