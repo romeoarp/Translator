@@ -1,0 +1,602 @@
+12-24 05:21:09.491  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:21:15.820  5881  5881 I TigaBahasaMic: segment if you have any questions you can send me an email or this is my office on Friday
+12-24 05:21:17.892   543  1827 D OomAdjuster: Not killing cached processes
+12-24 05:21:18.478  5881  5881 W TigaBahasaMic: resend 38
+12-24 05:21:18.479  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:21:18.480   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:21:18.482  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:21:18.483  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:21:18.484  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:21:18.485  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:21:18.485  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:21:18.493  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:21:19.131  5881  5881 I TigaBahasaMic: segment 
+12-24 05:21:26.111  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:21:26.114   543   543 D OomAdjuster: Not killing cached processes
+12-24 05:21:26.117  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:21:26.118  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:21:26.120  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:21:26.120  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:21:26.121  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:21:26.129  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:21:31.751  5881  5881 I TigaBahasaMic: segment 
+12-24 05:21:31.752  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:21:31.768   543   574 D OomAdjuster: Not killing cached processes
+12-24 05:21:34.069  1673  1714 W TimedProcessReaper: Killing process to refresh configuration
+12-24 05:21:34.079   543   619 I ActivityManager: Process com.google.android.apps.wellbeing (pid 1673) has died: prev LAST
+12-24 05:21:35.713  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:21:35.713  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:21:35.715  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:21:35.716  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:21:35.716  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:21:35.724  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:21:44.001  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:21:46.807   543   619 D OomAdjuster: Not killing cached processes
+12-24 05:21:55.289   543   632 D OomAdjuster: Not killing cached processes
+12-24 05:22:08.219  5881  5881 W TigaBahasaMic: stuck, cut=false voiced=51
+12-24 05:22:08.220  5881  5881 W TigaBahasaMic: resend 54
+12-24 05:22:08.220   543   543 D OomAdjuster: Not killing cached processes
+12-24 05:22:08.221   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:22:08.221  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:22:08.221  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:22:08.221  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:22:08.222  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:22:08.222  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:22:08.227  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:22:08.228  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:22:08.231  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:22:08.232  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:22:08.233  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:22:08.251  2673  2860 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:22:23.241   543   620 D OomAdjuster: Not killing cached processes
+12-24 05:23:22.871   543   574 I ActivityManager: Killing 5341:com.google.android.settings.intelligence/u0a118 (adj 945): empty #17
+12-24 05:23:22.871   543   574 I ActivityManager: Killing 2260:com.google.android.as.oss/u0a120 (adj 985): empty #18
+12-24 05:23:22.871   543   574 I ActivityManager: Killing 2306:android.process.media/u0a87 (adj 995): empty #19
+12-24 05:23:22.871   543   574 I ActivityManager: Killing 2607:com.google.android.apps.wallpaper/u0a161 (adj 995): empty #20
+12-24 05:23:22.871   543   574 I ActivityManager: Killing 4580:com.google.android.marvin.talkback/u0a138 (adj 955): empty #21
+12-24 05:23:22.871   543   574 I ActivityManager: Killing 1838:com.google.android.apps.youtube.music/u0a156 (adj 955): empty #22
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 2738:com.android.chrome/u0a150 (adj 999): empty #23
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 3275:com.google.android.webview:webview_service/u0a134 (adj 999): empty #24
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 4040:com.google.android.configupdater/u0a129 (adj 999): empty #25
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 2077:com.google.android.partnersetup/u0a124 (adj 965): empty #26
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 5145:com.google.android.webview/u0a134 (adj 999): empty #27
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 4584:com.google.android.healthconnect.controller/u0a183 (adj 999): empty #28
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 1330:com.google.android.cellbroadcastreceiver/u0a191 (adj 999): empty #29
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 3582:com.android.traceur/u0a116 (adj 999): empty #30
+12-24 05:23:22.872   543   574 I ActivityManager: Killing 4537:com.android.emergency/u0a167 (adj 999): empty #31
+12-24 05:23:22.873   543   574 I ActivityManager: Killing 3173:com.google.android.documentsui/u0a98 (adj 999): empty #32
+12-24 05:23:22.873   543   574 I ActivityManager: Killing 2565:com.android.providers.calendar/u0a89 (adj 999): empty #33
+12-24 05:23:22.873   543   574 I ActivityManager: Killing 2706:com.android.externalstorage/u0a86 (adj 999): empty #34
+12-24 05:23:22.874   543   574 I ActivityManager: Killing 3494:com.google.android.packageinstaller/u0a94 (adj 999): empty #35
+12-24 05:23:22.874   543   574 I ActivityManager: Killing 1829:com.google.android.devicelockcontroller/u0a188 (adj 999): empty #36
+12-24 05:23:22.874   543   574 I ActivityManager: Killing 4001:com.android.shell/2000 (adj 999): empty #37
+12-24 05:23:22.874   543   574 I ActivityManager: Killing 3788:com.google.android.webview:webview_apk/u0a134 (adj 999): empty #38
+12-24 05:23:22.874   543   574 I ActivityManager: Killing 3836:com.android.dynsystem:dynsystem/1000 (adj 999): empty #39
+12-24 05:23:22.874   543   574 I ActivityManager: Killing 3776:com.android.dynsystem/1000 (adj 999): empty #40
+12-24 05:23:22.875   543   574 I ActivityManager: Killing 2494:com.android.imsserviceentitlement/u0a117 (adj 999): empty #41
+12-24 05:23:22.875   543   574 I ActivityManager: Killing 3742:com.android.camera2/u0a145 (adj 999): empty #42
+12-24 05:23:22.875   543   574 I ActivityManager: Killing 1995:com.android.managedprovisioning/u0a99 (adj 999): empty #43
+12-24 05:23:22.875   543   574 I ActivityManager: Killing 3661:com.google.android.onetimeinitializer/u0a126 (adj 999): empty #44
+12-24 05:23:22.875   543   574 I ActivityManager: Killing 1977:com.android.printspooler/u0a103 (adj 999): empty #45
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 1855:com.google.android.googlesdksetup/u0a157 (adj 999): empty #46
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 2885:com.android.carrierdefaultapp/u0a108 (adj 999): empty #47
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 1388:com.android.cellbroadcastreceiver/u0a90 (adj 999): empty #48
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 2507:com.android.localtransport/1000 (adj 999): empty #49
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 1945:com.android.keychain/1000 (adj 999): empty #50
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 1242:com.android.bluetooth/1002 (adj 999): empty #51
+12-24 05:23:22.876   543   574 I ActivityManager: Killing 1631:com.android.carrierconfig/u0a163 (adj 999): empty #52
+12-24 05:23:23.006  5626  6790 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-24 05:23:23.013  5626  6790 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 05:23:30.028   543   901 I ActivityManager: Killing 2053:com.google.process.gapps/u0a128 (adj 965): empty #17
+12-24 05:23:44.912  5881  5881 I TigaBahasaMic: segment examples on everyday life imagine that a storm destroys half of the coffee harvesting Brazil there is less copy in the market plus people still want to drink it every morning as a result the price of coffee will increase around the world some people will switch to keep thanks there will be a sources if you have any questions you can send me a
+12-24 05:24:03.042   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:24:03.042  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:24:06.960  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:24:06.961  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:24:06.962  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:24:06.963  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:24:06.963  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:24:06.970  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:24:14.109  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:24:34.059  5881  5881 I TigaBahasaMic: segment  today we will talk about supply and demand which is the foundation of the full course when the price of the product goes up people usually buy lots of kids
+12-24 05:24:34.061  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:24:34.062   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:24:34.063  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:24:34.063  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:24:34.065  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:24:34.066  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:24:34.066  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:24:34.075  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:25:06.025  5881  5881 I TigaBahasaMic: segment at the same time companies want to produce more because they can earn more money the point where these two forces need is called the market equal agree and now left me if you an example from everyday life imagine that a storm destroys half of the coffee harvesting Brazil
+12-24 05:25:06.027  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:25:06.027   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:25:06.032  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:25:06.032  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:25:06.033  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:25:06.035  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:25:06.035  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:25:06.044  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:25:38.060  5881  5881 W TigaBahasaMic: stuck, cut=true voiced=10
+12-24 05:25:38.061  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:25:38.061   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:25:38.061  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:25:38.062  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:25:38.062  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:25:38.062  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:25:38.065  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:25:38.065  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:25:38.067  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:25:38.068  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:25:38.069  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:25:38.080  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:25:44.403  5881  5881 I TigaBahasaMic: segment if you have any questions you can send me an email or this is my office on Friday
+12-24 05:25:47.009  5881  5881 W TigaBahasaMic: resend 38
+12-24 05:25:47.010   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:25:47.010  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:25:47.013  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:25:47.013  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:25:47.015  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:25:47.016  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:25:47.016  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:25:47.033  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:25:47.219  5881  5881 I TigaBahasaMic: segment 
+12-24 05:25:53.232  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:25:53.236  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:25:53.237  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:25:53.238  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:25:53.239  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:25:53.239  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:25:53.249  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:26:01.277  5881  5881 I TigaBahasaMic: segment 
+12-24 05:26:01.277  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:26:05.208  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:26:05.208  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:26:05.210  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:26:05.211  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:26:05.211  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:26:05.216  2673  2860 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:26:06.282  2673  3081 I NetworkSpeechRecognizer: #failWithException
+12-24 05:26:12.791  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:27:19.323   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:27:19.324  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:27:19.326  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:27:19.326  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:27:19.326  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:27:19.327  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:27:21.377  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:27:21.378  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:27:21.380  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:27:21.380  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:27:21.381  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:27:21.388  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:27:29.421  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:27:41.378  5881  5881 W TigaBahasaMic: stuck, cut=true voiced=7
+12-24 05:27:41.379   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:27:41.380  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:27:41.380  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:27:41.380  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:27:41.380  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:27:41.381  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:27:41.388  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:27:41.388  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:27:41.389  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:27:41.390  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:27:41.391  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:27:41.403  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:27:47.571  5626  6887 I ChimeraConfigurator: Detected pending changes for urgent request: [vision.ocr]. Pending module sets: container:2318189190800+mlkit.ocr.common,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-24 05:27:47.576  5626  6887 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800]
+12-24 05:28:02.388  5881  5881 W TigaBahasaMic: stuck, cut=true voiced=10
+12-24 05:28:02.389   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:28:02.390  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:28:02.390  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:28:02.390  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:28:02.390  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:28:02.391  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:28:02.393  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:28:02.394  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:28:02.395  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:28:02.396  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:28:02.397  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:28:02.413  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:28:23.900  5881  5881 W TigaBahasaMic: stuck, cut=true voiced=10
+12-24 05:28:23.901   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:28:23.901  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:28:23.901  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:28:23.901  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:28:23.901  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:28:23.902  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:28:23.906  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:28:23.906  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:28:23.908  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:28:23.909  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:28:23.910  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:28:23.923  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:28:30.264  5881  5881 I TigaBahasaMic: segment if you have any questions you can send me an email or this is my office on Friday
+12-24 05:28:32.869   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:28:32.869  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:28:32.872  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:28:32.872  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:28:32.873  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:28:32.874  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:28:32.874  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:28:32.880  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:28:42.913  5881  5881 I TigaBahasaMic: segment 
+12-24 05:28:42.914  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:28:42.917  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:28:42.918  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:28:42.919  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:28:42.920  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:28:42.921  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:28:42.926  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:28:45.632  5881  5881 I TigaBahasaMic: segment 
+12-24 05:28:45.633  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:28:47.917  2673  3081 I NetworkSpeechRecognizer: #failWithException
+12-24 05:28:49.581  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:28:49.582  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:28:49.584  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:28:49.584  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:28:49.585  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:28:49.593  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:28:57.434  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:29:22.160  5881  5881 I TigaBahasaMic: segment  today we will talk about supply and demand which is the foundation of the full course when the price of the product goes up people usually buy lots of kids
+12-24 05:29:22.163   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:29:22.163  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:29:22.165  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:29:22.165  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:29:22.167  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:29:22.168  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:29:22.168  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:29:22.178  2673  2860 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:29:58.372  5881  5881 I TigaBahasaMic: segment at the same time companies want to produce more because they can earn more money the point where these two forces need is called the market equal agree and now left me if you an example from everyday life imagine that a storm destroys half of the coffee harvesting Brazil
+12-24 05:29:58.373  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:29:58.373   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:29:58.377  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:29:58.377  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:29:58.378  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:29:58.380  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:29:58.381  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:29:58.391  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:30:20.386  5881  5881 W TigaBahasaMic: stuck, cut=true voiced=10
+12-24 05:30:20.388   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:30:20.388  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:30:20.388  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:30:20.389  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:30:20.389  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:30:20.389  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:30:20.393  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:30:20.393  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:30:20.394  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:30:20.395  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:30:20.395  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:30:20.402  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:30:26.735  5881  5881 I TigaBahasaMic: segment if you have any questions you can send me an email or this is my office on Friday
+12-24 05:30:29.383  5881  5881 W TigaBahasaMic: resend 38
+12-24 05:30:29.384   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:30:29.384  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:30:29.388  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:30:29.388  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:30:29.389  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:30:29.390  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:30:29.390  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:30:29.398  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:30:30.047  5881  5881 I TigaBahasaMic: segment 
+12-24 05:30:37.018  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:30:37.022  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:30:37.022  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:30:37.024  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:30:37.024  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:30:37.024  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:30:37.032  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:30:43.860  5881  5881 I TigaBahasaMic: segment 
+12-24 05:30:43.860  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:30:47.812  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:30:47.812  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:30:47.814  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:30:47.815  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:30:47.816  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:30:47.828  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:30:54.944  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:31:33.828  5881  5881 W TigaBahasaMic: stuck, cut=false voiced=52
+12-24 05:31:33.829  5881  5881 W TigaBahasaMic: resend 54
+12-24 05:31:33.830   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:31:33.830  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:31:33.831  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:31:33.831  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:31:33.832  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:31:33.832  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:31:33.834  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:31:33.835  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:31:33.836  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:31:33.838  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:31:33.838  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:31:33.847  2673  2865 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:31:46.332  5881  5881 W TigaBahasaMic: stuck, cut=false voiced=53
+12-24 05:31:46.333  5881  5881 W TigaBahasaMic: resend 53
+12-24 05:31:46.334   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:31:46.334  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:31:46.335  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:31:46.335  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:31:46.335  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:31:46.336  2673  3081 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:31:46.339  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:31:46.340  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:31:46.341  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:31:46.342  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:31:46.342  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:31:46.351  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:31:49.092  5881  5881 I TigaBahasaMic: segment do you have any questions you can send me an email or visit my office on Friday
+12-24 05:32:06.105   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:32:06.106  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:32:10.057  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:32:10.057  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:32:10.059  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:32:10.059  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:32:10.060  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:32:10.065  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:32:18.093  5881  5881 I TigaBahasaMic: segment good morning everyone and welcome to the first lecture on basic economics
+12-24 05:32:42.788  5881  5881 I TigaBahasaMic: segment  today we will talk about supply and demand which is the foundation of the full course when the price of the product goes up people usually buy lots of kids
+12-24 05:32:42.792   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:32:42.792  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:32:42.793  5881  5881 W TigaBahasaMic: error 11 fed=true
+12-24 05:32:42.998  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:32:42.998  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:32:43.000  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:32:43.000  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:32:43.000  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:32:43.007  2673  2860 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:32:50.498  5881  5881 W TigaBahasaMic: stuck, cut=false voiced=52
+12-24 05:32:50.498  5881  5881 W TigaBahasaMic: resend 54
+12-24 05:32:50.500   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:32:50.502  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:32:50.502  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:32:50.502  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:32:50.502  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:32:50.503  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:32:50.504  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:32:50.504  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:32:50.507  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:32:50.509  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:32:50.511  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:32:50.518  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:33:17.666  5881  5881 I TigaBahasaMic: segment because they can earn more money the point where these two forces need is called the market equilibrium now left me through the sample from everyday life imagine that a storm destroys half of the coffee harvesting Brazil there is less coffee in the market
+12-24 05:33:17.669   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:33:17.670  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:33:17.672  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:33:17.672  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:33:17.676  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:33:17.678  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:33:17.678  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:33:17.684  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:33:38.678  5881  5881 W TigaBahasaMic: stuck, cut=true voiced=23
+12-24 05:33:38.679  5881  5881 W TigaBahasaMic: resend 24
+12-24 05:33:38.679   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:33:38.680  2673  2673 I RecognitionServiceImpl: RecognitionService#onCancel
+12-24 05:33:38.680  2673  2673 I NetworkSpeechRecognizer: #cancel
+12-24 05:33:38.680  2673  2673 I NetworkSpeechRecognizer: #failWithException
+12-24 05:33:38.680  2673  2673 I SodaSpeechRecognizer: Offline recognizer - stop detection
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: Recognizer network error
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: hyu: CANCELLED
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at hyt.h(PG:1)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at bql.e(PG:1)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at bql.d(PG:3)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at bql.a(PG:2)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at bqc.a(PG:1)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at bqq.a(PG:3)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at com.google.android.apps.speech.tts.googletts.service.GoogleTTSRecognitionService.onCancel(PG:6)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.dispatchCancel(RecognitionService.java:198)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService.-$$Nest$mdispatchCancel(Unknown Source:0)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.speech.RecognitionService$1.handleMessage(RecognitionService.java:106)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.os.Looper.loop(Looper.java:294)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-24 05:33:38.681  2673  2887 W NetworkSpeechRecognizer: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-24 05:33:38.685  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:33:38.685  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:33:38.687  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:33:38.688  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:33:38.688  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:33:38.694  2673  2860 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:33:45.017  5881  5881 I TigaBahasaMic: segment if you have any questions you can send me an email or visit my office on Friday
+12-24 05:33:45.214   543   543 I RemoteSpeechRecognitionService: Connection to speech recognition service lost, but no #startListening has been invoked yet.
+12-24 05:33:45.214  2673  2673 W RecognitionService: #cancel received for a listener which has not started a session - ignoring this call.
+12-24 05:33:45.217  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:33:45.218  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:33:45.220  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:33:45.221  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:33:45.223  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:33:45.227  2673  2857 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:33:55.256  5881  5881 I TigaBahasaMic: segment 
+12-24 05:33:55.257  5881  5881 W TigaBahasaMic: error 7 fed=true
+12-24 05:33:55.260  2673  2673 I RecognitionServiceImpl: RecognitionService#onStartListening
+12-24 05:33:55.261  2673  2673 I RecognitionServiceInten: Trigger application overridden to io.github.romeoarp.translator
+12-24 05:33:55.263  2673  2673 I NetworkSpeechRecognizer: Online recognizer - start listening
+12-24 05:33:55.264  2673  2673 I SodaSpeechRecognizer: Offline recognizer - start listening
+12-24 05:33:55.264  2673  2673 I SodaSpeechRecognizer: Initialize Soda [locale: en-US]
+12-24 05:33:55.270  2673  2864 E SodaSpeechRecognizer: Failed to get language pack of required locale: error 13
+12-24 05:34:01.289  5881  5881 I TigaBahasaMic: segment 
+12-24 05:34:01.291  5881  5881 W TigaBahasaMic: error 7 fed=true
+    versionCode=301194889 minSdk=23 targetSdk=31
+    versionName=13.17.16.23.x86_64

@@ -1,0 +1,62 @@
+mulai Starting: Intent { c
+versi 3 saveddata 1
+notice Untuk kuliah, unduh penerjemah ke HP: tanpa kuota (±30 MB per bahasa, sekali saja).
+Unduh
+No result found.
+  JOB #u0a87/-101: 4193bc1 com.android.providers.downloads/.MediaScanTriggerJob
+    u0a87 tag=*job*/com.android.providers.downloads/.MediaScanTriggerJob#-101
+    Source: uid=u0a87 user=0 pkg=com.android.providers.downloads
+    JobInfo:
+      Service: com.android.providers.downloads/.MediaScanTriggerJob
+      Priority: 300 [DEFAULT]
+      Internal flags: 1 HAS_FOREGROUND_EXEMPTION
+      Requires: charging=true batteryNotLow=false deviceIdle=true
+      Backoff: policy=1 initial=+30s0ms
+    Required constraints: CHARGING IDLE [0x5]
+    Preferred constraints:
+    Dynamic constraints:
+    Satisfied constraints: CHARGING BATTERY_NOT_LOW DEVICE_NOT_DOZING BACKGROUND_NOT_RESTRICTED TARE_WEALTH WITHIN_QUOTA [0xb400003]
+    Unsatisfied constraints: IDLE [0x4]
+    Constraint history:
+      -1m21s132ms = CHARGING [0x1]
+      -1m21s132ms = CHARGING BATTERY_NOT_LOW [0x3]
+--
+  JOB #u0a87/-100: e0b6274 com.android.providers.downloads/.DownloadIdleService
+    u0a87 tag=*job*/com.android.providers.downloads/.DownloadIdleService#-100
+    Source: uid=u0a87 user=0 pkg=com.android.providers.downloads
+    JobInfo:
+      Service: com.android.providers.downloads/.DownloadIdleService
+      PERIODIC: interval=+12h0m0s0ms flex=+12h0m0s0ms
+      Priority: 300 [DEFAULT]
+      Requires: charging=true batteryNotLow=false deviceIdle=true
+      Backoff: policy=1 initial=+30s0ms
+      Has early constraint
+      Has late constraint
+    Required constraints: CHARGING TIMING_DELAY DEADLINE IDLE [0xc0000005]
+
+21 detik zh id siap True 
+Hari ini kami memiliki konsep dasar ekonomi. Ketika permintaan meningkat, harga akan naik. | 
+0 detik en zh siap True 
+歡迎來到講座。 請打開教科書。 | 
+0 detik id en siap True 
+The lecturer explains the exam material next week. | 
+GAIN 193 detik jauh 12 MODE 0 fed kata benar 96 dari 164 level 0/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation of the full course. When the price of the product. Goes up people usually buy lots of kids. At the same time. Companies want to produce more because they can earn more money the point where these. price of coffee will increase around the world some people will switch to keep thanks rise please retest her too before next week because there will be a short story if you have any questions you can send me and email or this is my office on Friday.
+GAIN 91 detik jauh 12 MODE 1 fed kata benar 102 dari 164 level 462/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation. of the full course when. At the same time companies want to produce more because they can earn more money the point where these two forces. Need is called the market. Equal agree and now left me think you an example. But people still want to drink it every morning. As a result the price of coffee will increase around the world. some people will switch the teeth and for the man 14 will also rise please Questions you can send me an email or visit my office on Friday.
+GAIN 115 detik jauh 12 MODE 7 fed kata benar 133 dari 164 level 486/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation. of the full course when the price of the product goes up people usually buy lots of kids. At the same time companies want to produce more because they can earn more money the point where these two forces. Need is called the market. Equal agree and now left me if you an example from everyday life imagine that a storm destroys half of the coffee harvesting Brazil. There is less copy in the market plus people. Still want to drink it every morning as a result. the price of coffee will increase around the world some people will switch the teeth and for the 940 will also rise please If you have any questions you can send me an email or this is my office on Friday.
+GAIN 151 detik jauh 12 MODE 2 fed kata benar 97 dari 164 level 0/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. supply and demand which is the foundation of the full course when the price of the product. Goes up people. Examples on everyday life imagine that a storm destroys half of the coffee. Harvesting Brazil there is less copy in the market. Plus people still want to drink it every morning as a result the price of coffee will increase around the world some people will switch. to keep thanks to keep thanks there will be a sources if you have any questions you can send me and email or this is my office on Friday.
+GAIN 118 detik jauh 12 MODE 3 fed kata benar 133 dari 164 level 472/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation of the full course. When the price of the product goes up people usually buy lots of kids. At the same time companies want to produce more because they can earn more money the point where these two forces. Need is called the market. Equal agree and now left me if you an example from everyday life imagine that a storm destroys half of the coffee harvesting Brazil. There is less copy in the market plus people. Still want to drink it every morning. as a result the price of coffee will increase around the world some people will switch the teeth and for the 940 will also rise Please. If you have any questions you can send me an email or this is my office on Friday.
+GAIN 76 detik jauh 12 MODE 0 fed kata benar 53 dari 164 level 497/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation. of the full course when the price of the product goes up people. usually buy lots of kids at the same time companies want to produce more. because they can earn more money
+GAIN 88 detik jauh 12 MODE 1 fed kata benar 105 dari 164 level 477/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation of the full course. At the same time companies want to produce more because they can earn more money the point where these two forces. Need is called the market. Equal agree and now left me. There is less copy in the market plus people. Still want to drink it every morning. As a result the price of coffee will increase around the world some people will switch the teeth and for the 940 will also rise. If you have any questions you can send me an email or this is my office on Friday.
+GAIN 118 detik jauh 12 MODE 7 fed kata benar 133 dari 164 level 475/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation. of the full course when the price of the product goes up people usually buy lots of kids. At the same time companies want to produce more because they can earn more money the point where these two forces. Need is called the market. Equal agree and now left me if you an example from everyday life imagine that a storm destroys half of the coffee harvesting Brazil. There is less copy in the market plus people still. Want to drink it every morning as a result. the price of coffee will increase around the world some people will switch the teeth and for the 940 will also rise please If you have any questions you can send me an email or this is my office on Friday.
+GAIN 82 detik jauh 12 MODE 2 fed kata benar 80 dari 164 level 461/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation of the full course. When the price of the product goes up people usually buy. Lots of kids at the same time. Companies want to produce more because they can earn more money. happy will increase around the world some people will switch the teeth and for the moment do you have any questions you can send me an email or visit my office on Friday.
+GAIN 115 detik jauh 12 MODE 3 fed kata benar 125 dari 164 level 465/1097
+SRC Good morning everyone and welcome to the first lecture on basic economics. Today we will talk about. Supply and demand which is the foundation. of the full course when the price of the product goes up people usually buy lots of kids. Time companies. Because they can earn more money. The point where these two forces need is called. the market equilibrium now left me through the sample from everyday life imagine that a storm destroys half of the coffee harvesting Brazil there is less coffee in the market. Black people still want to drink it every morning. As a result the price of coffee will increase around the world. some people will switch the teeth and for the 940 will also rise please resources if you have any questions you can send me an email. Visit my office on Friday.
